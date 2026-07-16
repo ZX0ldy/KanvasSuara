@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi & Pembayaran - KanvasSuara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0F0F11; }
+        .nav-active { background-color: rgba(244, 63, 94, 0.1); border-left: 4px solid #f43f5e; color: #f43f5e !important; }
+        .modal-backdrop { background-color: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+        .filter-chip { transition: all .15s ease; }
+        .filter-chip.active { background:#f43f5e; color:#fff; }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Header Mobile -->
+    <div class="lg:hidden flex items-center justify-between p-4 border-b border-gray-900 bg-[#0F0F11] sticky top-0 z-30">
+        <div class="flex items-center gap-2">
+            <img src="../../assets/img/logo.png" class="object-contain w-6 h-6">
+            <span class="text-sm font-bold tracking-widest">KANVAS<span class="text-[#f43f5e]">SUARA</span></span>
+        </div>
+        <button onclick="toggleSidebar()" class="text-xl"><i class="bi bi-list"></i></button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed top-0 left-0 w-64 h-full bg-[#16161a] border-r border-gray-900 p-6 flex flex-col z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+        <div class="flex items-center gap-3 mb-10">
+            <img src="../../assets/img/logo.png" class="object-contain w-7 h-7">
+            <span class="text-xs font-bold tracking-widest text-white">KANVAS<span class="text-[#f43f5e]">SUARA</span></span>
+        </div>
+
+        <div class="bg-[#0F0F11] p-4 rounded-xl border border-gray-800 mb-8 flex items-center gap-3">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-[#f43f5e] flex items-center justify-center font-bold text-white text-sm">AS</div>
+            <div class="min-w-0">
+                <h4 class="text-xs font-bold truncate">Ahmad Santoso</h4>
+                <p class="text-[10px] text-gray-500">Divisi Humas</p>
+                <p class="text-[9px] text-gray-400 truncate mt-0.5">ahmad.santoso@kanvassuara.com</p>
+            </div>
+        </div>
+
+        <nav class="flex-grow space-y-2">
+            <a href="dashboard.html" class="flex items-center gap-3 p-3 text-xs font-bold text-gray-400 transition rounded-lg hover:bg-gray-900"><i class="bi bi-bar-chart-fill"></i> Dashboard</a>
+            <a href="konser.html" class="flex items-center gap-3 p-3 text-xs font-bold text-gray-400 transition rounded-lg hover:bg-gray-900"><i class="bi bi-calendar-event"></i> Edit Event</a>
+            <a href="pembayaran.html" class="flex items-center gap-3 p-3 text-xs font-bold text-white transition rounded-lg nav-active"><i class="bi bi-credit-card"></i> Transaksi</a>
+        </nav>
+
+        <button onclick="openScanModal()" class="lg:hidden flex items-center justify-center gap-2 bg-[#f43f5e] text-xs font-bold py-3 rounded-lg mt-4">
+            <i class="bi bi-qr-code-scan"></i> Scan Tiket
+        </button>
+    </aside>
+
+    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 z-40 hidden lg:hidden bg-black/50"></div>
+
+    <main class="p-5 lg:p-8 lg:ml-64">
+
+        <!-- Header + pemilih event -->
+        <div class="flex flex-col gap-4 mb-6 md:flex-row md:items-end md:justify-between">
+            <div>
+                <h1 class="text-xl font-bold">Transaksi & Pembayaran</h1>
+                <p class="mt-1 text-xs text-gray-500">Daftar tiket yang terjual beserta status pembayarannya, per event yang kamu kelola.</p>
+            </div>
+            <div class="w-full md:w-72">
+                <label class="block mb-1.5 text-[11px] text-gray-500">Event</label>
+                <select id="eventSelect" onchange="onEventChange()" class="w-full bg-[#16161a] border border-gray-800 rounded-lg px-3 py-2.5 text-xs font-bold focus:outline-none focus:border-[#f43f5e]"></select>
+            </div>
+        </div>
+
+        <!-- Kartu Ringkasan -->
+        <div class="grid grid-cols-2 gap-4 mb-6 lg:grid-cols-4">
+            <div class="bg-[#16161a] p-5 rounded-2xl border border-gray-800">
+                <div class="flex items-center justify-center mb-3 rounded-lg w-9 h-9 bg-rose-500/10"><i class="text-sm text-rose-400 bi bi-receipt"></i></div>
+                <p class="text-lg font-bold" id="sumTotal">0</p>
+                <p class="text-[11px] text-gray-500">Total Transaksi</p>
+            </div>
+            <div class="bg-[#16161a] p-5 rounded-2xl border border-gray-800">
+                <div class="flex items-center justify-center mb-3 rounded-lg w-9 h-9 bg-green-500/10"><i class="text-sm text-green-400 bi bi-check-circle-fill"></i></div>
+                <p class="text-lg font-bold" id="sumLunas">0</p>
+                <p class="text-[11px] text-gray-500">Sudah Bayar (Lunas)</p>
+            </div>
+            <div class="bg-[#16161a] p-5 rounded-2xl border border-gray-800">
+                <div class="flex items-center justify-center mb-3 rounded-lg w-9 h-9 bg-amber-500/10"><i class="text-sm text-amber-400 bi bi-hourglass-split"></i></div>
+                <p class="text-lg font-bold" id="sumPending">0</p>
+                <p class="text-[11px] text-gray-500">Pending / Belum Bayar</p>
+            </div>
+            <div class="bg-[#16161a] p-5 rounded-2xl border border-gray-800">
+                <div class="flex items-center justify-center mb-3 rounded-lg w-9 h-9 bg-blue-500/10"><i class="text-sm text-blue-400 bi bi-cash-stack"></i></div>
+                <p class="text-lg font-bold" id="sumRevenue">Rp 0</p>
+                <p class="text-[11px] text-gray-500">Pendapatan Terkonfirmasi</p>
+            </div>
+        </div>
+
+        <!-- Grafik -->
+        <div class="grid grid-cols-1 gap-5 mb-6 lg:grid-cols-5">
+            <div class="bg-[#16161a] p-6 rounded-2xl border border-gray-800 lg:col-span-2">
+                <h2 class="mb-4 text-sm font-bold">Status Pembayaran</h2>
+                <div class="relative h-56"><canvas id="statusChart"></canvas></div>
+            </div>
+            <div class="bg-[#16161a] p-6 rounded-2xl border border-gray-800 lg:col-span-3">
+                <h2 class="mb-4 text-sm font-bold">Tiket Terjual per Jenis</h2>
+                <div class="relative h-56"><canvas id="ticketChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Filter -->
+        <div class="bg-[#16161a] p-4 rounded-2xl border border-gray-800 mb-4 flex flex-col md:flex-row gap-3 md:items-center">
+            <div class="relative flex-grow">
+                <i class="absolute text-xs text-gray-500 -translate-y-1/2 bi bi-search left-3 top-1/2"></i>
+                <input id="searchInput" oninput="renderTable()" type="text" placeholder="Cari nama pembeli atau kode order..." class="w-full bg-[#0F0F11] border border-gray-800 rounded-lg pl-9 pr-3 py-2.5 text-xs focus:outline-none focus:border-[#f43f5e]">
+            </div>
+            <select id="ticketTypeFilter" onchange="renderTable()" class="bg-[#0F0F11] border border-gray-800 rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-[#f43f5e]">
+                <option value="all">Semua Jenis Tiket</option>
+            </select>
+            <div class="flex gap-2 overflow-x-auto">
+                <button data-status="all" onclick="setStatusFilter('all')" class="filter-chip active shrink-0 px-3 py-2 rounded-lg text-[11px] font-bold bg-[#0F0F11] border border-gray-800">Semua</button>
+                <button data-status="lunas" onclick="setStatusFilter('lunas')" class="filter-chip shrink-0 px-3 py-2 rounded-lg text-[11px] font-bold bg-[#0F0F11] border border-gray-800">Lunas</button>
+                <button data-status="pending" onclick="setStatusFilter('pending')" class="filter-chip shrink-0 px-3 py-2 rounded-lg text-[11px] font-bold bg-[#0F0F11] border border-gray-800">Pending</button>
+                <button data-status="belum" onclick="setStatusFilter('belum')" class="filter-chip shrink-0 px-3 py-2 rounded-lg text-[11px] font-bold bg-[#0F0F11] border border-gray-800">Belum Bayar</button>
+            </div>
+        </div>
+
+        <!-- Tabel Transaksi -->
+        <div class="bg-[#16161a] rounded-2xl border border-gray-800 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                    <thead>
+                        <tr class="text-left text-gray-500 border-b border-gray-800">
+                            <th class="p-4 font-bold whitespace-nowrap">Kode Order</th>
+                            <th class="p-4 font-bold whitespace-nowrap">Pembeli</th>
+                            <th class="p-4 font-bold whitespace-nowrap">Jenis Tiket</th>
+                            <th class="p-4 font-bold whitespace-nowrap">Tanggal</th>
+                            <th class="p-4 font-bold whitespace-nowrap">Jumlah</th>
+                            <th class="p-4 font-bold whitespace-nowrap">Status</th>
+                            <th class="p-4 font-bold text-right whitespace-nowrap">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="txTableBody"></tbody>
+                </table>
+            </div>
+            <p id="emptyState" class="hidden p-8 text-center text-[11px] text-gray-600">Tidak ada transaksi yang cocok dengan filter ini.</p>
+        </div>
+    </main>
+
+    <button id="scanFab" onclick="openScanModal()" class="fixed bottom-8 right-8 z-[100] bg-[#f43f5e] w-14 h-14 rounded-full shadow-lg shadow-[#f43f5e]/20 hover:scale-105 transition-transform flex items-center justify-center">
+        <i class="text-xl text-white bi bi-qr-code-scan"></i>
+    </button>
+
+    <!-- Modal Detail Transaksi -->
+    <div id="detailModal" class="fixed inset-0 z-[200] hidden items-center justify-center modal-backdrop p-4">
+        <div class="bg-[#16161a] border border-gray-800 rounded-2xl w-full max-w-md p-6 relative">
+            <button onclick="closeDetailModal()" class="absolute text-gray-500 top-4 right-4 hover:text-white"><i class="bi bi-x-lg"></i></button>
+            <h3 class="mb-5 text-sm font-bold">Detail Transaksi</h3>
+            <div id="detailBody" class="space-y-3 text-xs"></div>
+            <button id="detailActionBtn" onclick="markAsPaid()" class="w-full bg-[#f43f5e] py-3 rounded-xl text-xs font-bold hover:bg-rose-600 transition mt-5">
+                <i class="mr-1 bi bi-check-circle-fill"></i> Tandai Sudah Bayar
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Scan QR -->
+    <div id="scanModal" class="fixed inset-0 z-[200] hidden items-center justify-center modal-backdrop p-4">
+        <div class="bg-[#16161a] border border-gray-800 rounded-2xl w-full max-w-sm p-6 relative">
+            <button onclick="closeScanModal()" class="absolute text-gray-500 top-4 right-4 hover:text-white"><i class="bi bi-x-lg"></i></button>
+            <h3 class="mb-1 text-sm font-bold">Scan Tiket Masuk</h3>
+            <p class="mb-4 text-[11px] text-gray-500">Di HP, browser akan otomatis minta kamera belakang. Di laptop/PC akan pakai webcam yang tersedia.</p>
+
+            <div class="relative overflow-hidden bg-[#0F0F11] rounded-xl border border-gray-800 aspect-square mb-4">
+                <video id="scanVideo" class="absolute inset-0 hidden object-cover w-full h-full" playsinline muted></video>
+                <canvas id="scanCanvas" class="hidden"></canvas>
+                <div id="scanPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                    <i class="text-4xl text-gray-700 bi bi-camera-video-off"></i>
+                    <p class="text-[10px] text-gray-600 px-6 text-center">Kamera belum aktif</p>
+                </div>
+            </div>
+
+            <div id="scanResult" class="hidden p-3 mb-4 text-xs rounded-xl"></div>
+
+            <button id="scanBtn" onclick="startCamera()" class="w-full bg-[#f43f5e] py-3 rounded-xl text-xs font-bold hover:bg-rose-600 transition">
+                <i class="mr-1 bi bi-camera-fill"></i> Buka Kamera
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('overlay').classList.toggle('hidden');
+        }
+
+        // ===================================================================
+        // DATA EVENT (sama persis dengan konser.html supaya konsisten)
+        // ===================================================================
+        window.KS_EVENTS = window.KS_EVENTS || [
+            { id: 'ev1', nama: 'Konser Kanvas Suara 2026', kategori: 'MUSIK', tanggal: '20 Des 2026', status: 'aktif', gambar: null,
+              tiketTypes: [
+                { id: 't1', nama: 'VIP', harga: 750000, kuota: 24, terjual: 12, color: '#f43f5e', img: null, layout: null, layoutType: null },
+                { id: 't2', nama: 'Reguler', harga: 250000, kuota: 40, terjual: 18, color: '#3b82f6', img: null, layout: null, layoutType: null },
+              ]},
+            { id: 'ev2', nama: 'Simfoni Distorsi Kontemporer', kategori: 'MUSIK', tanggal: '15 Agt 2026', status: 'coming_soon', gambar: null,
+              tiketTypes: [
+                { id: 't3', nama: 'Presale', harga: 150000, kuota: 50, terjual: 0, color: '#22c55e', img: null, layout: null, layoutType: null },
+              ]},
+            { id: 'ev3', nama: 'Monolog Kala: Di Balik Topeng Badut', kategori: 'TEATER', tanggal: '22 Sep 2026', status: 'coming_soon', gambar: null,
+              tiketTypes: [] },
+        ];
+        const events = window.KS_EVENTS;
+
+        // ---- Generator transaksi dummy (idealnya ini datang dari backend) ----
+        const NAMA_DEPAN = ['Bagas','Sari','Dwi','Putri','Rangga','Nadia','Fajar','Intan','Rizky','Wulan','Bima','Citra','Yoga','Salsa','Aldi'];
+        const NAMA_BELAKANG = ['Pratama','Wijaya','Saputra','Lestari','Kusuma','Ramadhan','Anggraini','Nugroho','Permata','Hidayat'];
+        const METODE = ['QRIS','Transfer Bank','Virtual Account'];
+
+        function randomName(seed) {
+            const a = NAMA_DEPAN[seed % NAMA_DEPAN.length];
+            const b = NAMA_BELAKANG[(seed * 3) % NAMA_BELAKANG.length];
+            return a + ' ' + b;
+        }
+        function randomDate(seed) {
+            const day = 1 + (seed * 7) % 27;
+            const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul'][seed % 7];
+            return `${String(day).padStart(2,'0')} ${bulan} 2026`;
+        }
+
+        function buildTransactions() {
+            let seed = 1;
+            events.forEach(ev => {
+                ev.transaksi = [];
+                ev.tiketTypes.forEach(t => {
+                    const lunasCount = t.terjual;
+                    const pendingCount = Math.max(0, Math.round(t.terjual * 0.2)) || (t.kuota > 0 && t.terjual === 0 ? 2 : 0);
+                    const belumCount = Math.max(0, Math.round(t.terjual * 0.15));
+                    const statuses = [
+                        ...Array(lunasCount).fill('lunas'),
+                        ...Array(pendingCount).fill('pending'),
+                        ...Array(belumCount).fill('belum'),
+                    ];
+                    statuses.forEach(status => {
+                        seed++;
+                        ev.transaksi.push({
+                            id: 'trx' + seed,
+                            kode: 'KS-' + (10000 + seed),
+                            pembeli: randomName(seed),
+                            ticketTypeId: t.id,
+                            ticketNama: t.nama,
+                            color: t.color,
+                            jumlah: t.harga,
+                            status,
+                            tanggal: randomDate(seed),
+                            metode: METODE[seed % METODE.length],
+                            checkedIn: status === 'lunas' && seed % 3 === 0,
+                        });
+                    });
+                });
+            });
+        }
+        buildTransactions();
+
+        function currentEvent() { return events.find(e => e.id === currentEventId); }
+        let currentEventId = localStorage.getItem('ks_currentEventId') || events[0].id;
+        if (!events.some(e => e.id === currentEventId)) currentEventId = events[0].id;
+
+        let statusFilter = 'all';
+        let statusChartInstance = null;
+        let ticketChartInstance = null;
+
+        function formatRupiah(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+
+        function statusBadge(status) {
+            if (status === 'lunas') return '<span class="bg-green-500/10 text-green-400 text-[10px] font-bold px-2.5 py-1 rounded-full"><i class="mr-1 bi bi-check-circle-fill"></i>Lunas</span>';
+            if (status === 'pending') return '<span class="bg-amber-500/10 text-amber-400 text-[10px] font-bold px-2.5 py-1 rounded-full"><i class="mr-1 bi bi-hourglass-split"></i>Pending</span>';
+            return '<span class="bg-red-500/10 text-red-400 text-[10px] font-bold px-2.5 py-1 rounded-full"><i class="mr-1 bi bi-x-circle-fill"></i>Belum Bayar</span>';
+        }
+
+        function populateEventSelect() {
+            const sel = document.getElementById('eventSelect');
+            sel.innerHTML = events.map(ev => `<option value="${ev.id}" ${ev.id === currentEventId ? 'selected' : ''}>${ev.nama}</option>`).join('');
+        }
+
+        function populateTicketTypeFilter() {
+            const sel = document.getElementById('ticketTypeFilter');
+            const ev = currentEvent();
+            sel.innerHTML = '<option value="all">Semua Jenis Tiket</option>' +
+                ev.tiketTypes.map(t => `<option value="${t.id}">${t.nama}</option>`).join('');
+        }
+
+        function onEventChange() {
+            currentEventId = document.getElementById('eventSelect').value;
+            localStorage.setItem('ks_currentEventId', currentEventId);
+            populateTicketTypeFilter();
+            statusFilter = 'all';
+            document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+            document.querySelector('[data-status="all"]').classList.add('active');
+            renderAll();
+        }
+
+        function setStatusFilter(s) {
+            statusFilter = s;
+            document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active', b.dataset.status === s));
+            renderTable();
+        }
+
+        function getFilteredTransactions() {
+            const ev = currentEvent();
+            const search = document.getElementById('searchInput').value.trim().toLowerCase();
+            const typeFilter = document.getElementById('ticketTypeFilter').value;
+            return ev.transaksi.filter(tx => {
+                if (statusFilter !== 'all' && tx.status !== statusFilter) return false;
+                if (typeFilter !== 'all' && tx.ticketTypeId !== typeFilter) return false;
+                if (search && !(tx.pembeli.toLowerCase().includes(search) || tx.kode.toLowerCase().includes(search))) return false;
+                return true;
+            });
+        }
+
+        function renderSummary() {
+            const ev = currentEvent();
+            const all = ev.transaksi;
+            const lunas = all.filter(t => t.status === 'lunas');
+            const pendingBelum = all.filter(t => t.status !== 'lunas');
+            document.getElementById('sumTotal').textContent = all.length;
+            document.getElementById('sumLunas').textContent = lunas.length;
+            document.getElementById('sumPending').textContent = pendingBelum.length;
+            document.getElementById('sumRevenue').textContent = formatRupiah(lunas.reduce((a, t) => a + t.jumlah, 0));
+        }
+
+        function renderCharts() {
+            const ev = currentEvent();
+            const all = ev.transaksi;
+            const lunas = all.filter(t => t.status === 'lunas').length;
+            const pending = all.filter(t => t.status === 'pending').length;
+            const belum = all.filter(t => t.status === 'belum').length;
+
+            const statusCtx = document.getElementById('statusChart');
+            if (statusChartInstance) statusChartInstance.destroy();
+            statusChartInstance = new Chart(statusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Lunas', 'Pending', 'Belum Bayar'],
+                    datasets: [{ data: [lunas, pending, belum], backgroundColor: ['#22c55e', '#f59e0b', '#ef4444'], borderWidth: 0 }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { color: '#9ca3af', font: { size: 11 }, boxWidth: 10 } } }
+                }
+            });
+
+            const ticketCtx = document.getElementById('ticketChart');
+            if (ticketChartInstance) ticketChartInstance.destroy();
+            if (ev.tiketTypes.length === 0) {
+                ticketChartInstance = new Chart(ticketCtx, { type: 'bar', data: { labels: [], datasets: [] }, options: { maintainAspectRatio: false } });
+            } else {
+                ticketChartInstance = new Chart(ticketCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ev.tiketTypes.map(t => t.nama),
+                        datasets: [{
+                            label: 'Terjual',
+                            data: ev.tiketTypes.map(t => t.terjual),
+                            backgroundColor: ev.tiketTypes.map(t => t.color),
+                            borderRadius: 6,
+                            barThickness: 36,
+                        }, {
+                            label: 'Kuota',
+                            data: ev.tiketTypes.map(t => t.kuota),
+                            backgroundColor: 'rgba(255,255,255,0.08)',
+                            borderRadius: 6,
+                            barThickness: 36,
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: '#9ca3af', font: { size: 11 } } },
+                            y: { grid: { color: '#27272a' }, ticks: { color: '#9ca3af', font: { size: 11 } } }
+                        },
+                        plugins: { legend: { position: 'bottom', labels: { color: '#9ca3af', font: { size: 11 }, boxWidth: 10 } } }
+                    }
+                });
+            }
+        }
+
+        function renderTable() {
+            const list = getFilteredTransactions();
+            const body = document.getElementById('txTableBody');
+            const empty = document.getElementById('emptyState');
+            if (list.length === 0) {
+                body.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            body.innerHTML = list.map(tx => `
+                <tr class="border-b border-gray-900 hover:bg-white/[0.02]">
+                    <td class="p-4 font-mono whitespace-nowrap">${tx.kode}</td>
+                    <td class="p-4 whitespace-nowrap">${tx.pembeli}</td>
+                    <td class="p-4 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:${tx.color}"></span>${tx.ticketNama}</span>
+                    </td>
+                    <td class="p-4 text-gray-400 whitespace-nowrap">${tx.tanggal}</td>
+                    <td class="p-4 whitespace-nowrap">${formatRupiah(tx.jumlah)}</td>
+                    <td class="p-4 whitespace-nowrap">${statusBadge(tx.status)}</td>
+                    <td class="p-4 text-right whitespace-nowrap">
+                        <button onclick="openDetail('${tx.id}')" class="text-gray-400 hover:text-white p-1.5"><i class="bi bi-eye"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAll() {
+            populateEventSelect();
+            populateTicketTypeFilter();
+            renderSummary();
+            renderCharts();
+            renderTable();
+        }
+
+        // ---- Modal detail transaksi ----
+        let activeDetailId = null;
+        function openDetail(id) {
+            activeDetailId = id;
+            const ev = currentEvent();
+            const tx = ev.transaksi.find(t => t.id === id);
+            document.getElementById('detailBody').innerHTML = `
+                <div class="flex justify-between"><span class="text-gray-500">Kode Order</span><span class="font-mono">${tx.kode}</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">Pembeli</span><span>${tx.pembeli}</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">Jenis Tiket</span><span>${tx.ticketNama}</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">Jumlah</span><span>${formatRupiah(tx.jumlah)}</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">Metode Bayar</span><span>${tx.metode}</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">Tanggal</span><span>${tx.tanggal}</span></div>
+                <div class="flex items-center justify-between"><span class="text-gray-500">Status</span>${statusBadge(tx.status)}</div>
+                <div class="flex justify-between"><span class="text-gray-500">Check-in Venue</span><span>${tx.checkedIn ? '<i class="mr-1 text-green-400 bi bi-check-circle-fill"></i>Sudah scan' : '<i class="mr-1 text-gray-600 bi bi-x-circle"></i>Belum scan'}</span></div>
+            `;
+            const actionBtn = document.getElementById('detailActionBtn');
+            actionBtn.classList.toggle('hidden', tx.status === 'lunas');
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.getElementById('detailModal').classList.add('flex');
+        }
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.getElementById('detailModal').classList.remove('flex');
+        }
+        function markAsPaid() {
+            const ev = currentEvent();
+            const tx = ev.transaksi.find(t => t.id === activeDetailId);
+            tx.status = 'lunas';
+            const t = ev.tiketTypes.find(x => x.id === tx.ticketTypeId);
+            if (t) t.terjual += 1;
+            closeDetailModal();
+            renderAll();
+        }
+
+        // ---- Modal Scan QR (kamera asli, sama seperti konser.html) ----
+        let scanStream = null;
+        let scanLoopId = null;
+
+        function openScanModal() {
+            document.getElementById('scanModal').classList.remove('hidden');
+            document.getElementById('scanModal').classList.add('flex');
+        }
+        function closeScanModal() {
+            stopCamera();
+            document.getElementById('scanModal').classList.add('hidden');
+            document.getElementById('scanModal').classList.remove('flex');
+            document.getElementById('scanResult').classList.add('hidden');
+        }
+
+        async function startCamera() {
+            const video = document.getElementById('scanVideo');
+            const placeholder = document.getElementById('scanPlaceholder');
+            const btn = document.getElementById('scanBtn');
+            try {
+                scanStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
+                });
+                video.srcObject = scanStream;
+                await video.play();
+                video.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                btn.innerHTML = '<i class="mr-1 bi bi-stop-circle-fill"></i> Tutup Kamera';
+                btn.onclick = stopCamera;
+                scanLoop();
+            } catch (err) {
+                placeholder.innerHTML = `
+                    <i class="text-3xl text-red-500 bi bi-exclamation-triangle"></i>
+                    <p class="text-[10px] text-gray-500 px-6 text-center mt-2">Tidak bisa mengakses kamera (${err.name}). Pastikan situs diakses lewat HTTPS dan izin kamera sudah diberikan.</p>
+                `;
+            }
+        }
+
+        function stopCamera() {
+            if (scanLoopId) cancelAnimationFrame(scanLoopId);
+            if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+            const video = document.getElementById('scanVideo');
+            video.classList.add('hidden');
+            document.getElementById('scanPlaceholder').classList.remove('hidden');
+            const btn = document.getElementById('scanBtn');
+            btn.innerHTML = '<i class="mr-1 bi bi-camera-fill"></i> Buka Kamera';
+            btn.onclick = startCamera;
+        }
+
+        function scanLoop() {
+            const video = document.getElementById('scanVideo');
+            const canvas = document.getElementById('scanCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function tick() {
+                if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const code = jsQR(imageData.data, imageData.width, imageData.height);
+                    if (code) {
+                        handleScanResult(code.data);
+                        return;
+                    }
+                }
+                scanLoopId = requestAnimationFrame(tick);
+            }
+            scanLoopId = requestAnimationFrame(tick);
+        }
+
+        function handleScanResult(data) {
+            const el = document.getElementById('scanResult');
+            el.classList.remove('hidden');
+            el.className = 'mb-4 p-3 rounded-xl text-xs bg-green-500/10 text-green-400 border border-green-500/30';
+            el.innerHTML = `<i class="mr-1 bi bi-check-circle-fill"></i> QR terbaca: <span class="font-mono">${data}</span>`;
+            stopCamera();
+        }
+
+        renderAll();
+    </script>
+</body>
+</html>

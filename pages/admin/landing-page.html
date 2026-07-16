@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Landing Page - KanvasSuara</title>
+    <link href="../../dist/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0F0F11] text-white font-sans antialiased min-h-screen flex">
+
+    <aside class="hidden lg:flex flex-col w-64 bg-[#16161a] border-r border-gray-900 min-h-screen fixed left-0 top-0 z-40">
+        <div class="flex items-center h-20 gap-3 px-6 border-b border-gray-900">
+            <img src="../../assets/img/logo.png" alt="Logo KanvasSuara" class="object-contain w-7 h-7">
+            <span class="text-xs font-bold tracking-widest text-white">KANVAS<span class="text-brand-primary">SUARA</span></span>
+        </div>
+
+        <div class="flex items-center gap-3 p-4 border-b border-gray-900">
+            <div class="flex items-center justify-center text-xs font-bold border rounded-full w-9 h-9 bg-brand-primary/10 border-brand-primary text-brand-primary">
+                AD
+            </div>
+            <div>
+                <h4 class="text-xs font-bold">Super Admin</h4>
+                <p class="text-[9px] text-brand-muted">Akses Kontrol Penuh</p>
+            </div>
+        </div>
+
+        <nav class="flex-grow p-4 space-y-2">
+            <a href="./dashboard.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>📊</span> Dashboard
+            </a>
+            <a href="./konser.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>🎭</span> Kelola Event
+            </a>
+            <a href="./landing-page.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold transition bg-brand-primary/10 text-brand-primary rounded-xl">
+                <span>🖥️</span> Edit Landing Page
+            </a>
+            <a href="./users.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>👥</span> Tambah Panitia
+            </a>
+            <a href="./log.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>📑</span> Log Aktivitas
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-gray-900">
+            <a href="/pages/login.html" class="flex items-center justify-center gap-2 bg-red-950/20 border border-red-900/30 hover:bg-red-900/30 text-red-400 py-2.5 rounded-xl text-xs font-bold transition w-full">
+                <span>🚪</span> Log Out
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex flex-col flex-grow min-h-screen lg:pl-64">
+        
+        <header class="h-20 border-b border-gray-900 bg-[#0F0F11]/90 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3 lg:hidden">
+                <img src="../../assets/img/logo.png" alt="Logo" class="w-6 h-6">
+                <span class="text-xs font-bold tracking-widest">KANVAS<span class="text-brand-primary">SUARA</span></span>
+            </div>
+            <div class="hidden lg:block">
+                <h2 class="text-sm font-bold text-gray-400">Pusat Kendali Utama <span class="text-white">Administrator</span> 🔑</h2>
+            </div>
+
+            <div class="flex items-center gap-2 lg:hidden text-[9px] font-semibold">
+                <a href="./dashboard.html" class="px-2 py-1 text-gray-400">Dash</a>
+                <a href="./konser.html" class="px-2 py-1 text-gray-400">Event</a>
+                <a href="./landing-page.html" class="px-2 py-1 rounded text-brand-primary bg-brand-primary/10">Landing</a>
+            </div>
+        </header>
+
+        <main class="flex-grow p-4 space-y-6 sm:p-6 lg:p-8">
+            
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight sm:text-xl">Edit Konten Landing Page</h1>
+                    <p class="mt-1 text-xs text-brand-muted">Kelola teks, tagline hero, spotlight utama, dan informasi profil UKM Theaterisic.</p>
+                </div>
+            </div>
+
+            <form class="max-w-4xl space-y-6">
+                
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-6 space-y-4">
+                    <h3 class="flex items-center gap-2 pb-3 text-xs font-bold tracking-wider uppercase border-b border-gray-900 text-brand-primary">
+                        <span>✨</span> Header & Hero Section
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Nama Platform (Kiri)</label>
+                            <input type="text" value="KANVAS" class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Nama Platform (Kanan - Aksen)</label>
+                            <input type="text" value="SUARA" class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Tagline Utama Spotlight</label>
+                        <input type="text" value="Simfoni Distorsi Kontemporer: Gema Suara Mahasiswa" class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Deskripsi Singkat Spotlight</label>
+                        <textarea rows="3" class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary resize-none">Kolaborasi epik pertunjukan musik distorsi modern berpadu aransemen orkestra megah. Menghadirkan bintang tamu band nasional ternama yang dikuratori langsung oleh divisi musik KanvasSuara.</textarea>
+                    </div>
+                </div>
+
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-6 space-y-4">
+                    <h3 class="flex items-center gap-2 pb-3 text-xs font-bold tracking-wider uppercase border-b border-gray-900 text-brand-primary">
+                        <span>🎭</span> Profil UKM Seni Theaterisic (Footer)
+                    </h3>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Judul Section Profil</label>
+                        <input type="text" value="Tentang UKM Seni Theaterisic" class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Isi Deskripsi Profil UKM</label>
+                        <textarea rows="4" class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary resize-none">UKM Seni Theaterisic adalah wadah eksplorasi kesenian mahasiswa yang berfokus pada pengembangan drama kontemporer, teater klasik, pertunjukan visual, dan aransemen musik panggung. Kami berkomitmen menyuarakan pesan-pesan sosial mendalam lewat pertunjukan panggung yang dikemas secara estetik dan megah.</textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Badge Statistik 1</label>
+                            <input type="text" value="15+ Produksi Aktif" class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Badge Statistik 2</label>
+                            <input type="text" value="50+ Anggota Berbakat" class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4">
+                    <button type="reset" class="bg-[#16161a] hover:bg-gray-900 border border-gray-800 text-white text-xs font-bold px-6 py-3.5 rounded-xl transition">
+                        Reset Default
+                    </button>
+                    <button type="button" class="bg-brand-primary hover:bg-opacity-95 text-white text-xs font-extrabold px-6 py-3.5 rounded-xl transition shadow-lg shadow-brand-primary/10">
+                        Perbarui Tampilan Landing Page
+                    </button>
+                </div>
+
+            </form>
+
+        </main>
+
+        <footer class="border-t border-gray-900 bg-[#0F0F11] py-6 text-center text-[10px] text-brand-muted mt-auto">
+            <p>&copy; 2026 KANVASSUARA Admin. Hak Cipta Dilindungi.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

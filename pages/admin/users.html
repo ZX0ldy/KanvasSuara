@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Panitia - KanvasSuara</title>
+    <link href="../../dist/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0F0F11] text-white font-sans antialiased min-h-screen flex">
+
+    <aside class="hidden lg:flex flex-col w-64 bg-[#16161a] border-r border-gray-900 min-h-screen fixed left-0 top-0 z-40">
+        <!-- Logo Header -->
+        <div class="flex items-center h-20 gap-3 px-6 border-b border-gray-900">
+            <img src="../../assets/img/logo.png" alt="Logo KanvasSuara" class="object-contain w-7 h-7">
+            <span class="text-xs font-bold tracking-widest text-white">KANVAS<span class="text-brand-primary">SUARA</span></span>
+        </div>
+
+        <!-- Profil Ringkas Admin -->
+        <div class="flex items-center gap-3 p-4 border-b border-gray-900">
+            <div class="flex items-center justify-center text-xs font-bold border rounded-full w-9 h-9 bg-brand-primary/10 border-brand-primary text-brand-primary">
+                AD
+            </div>
+            <div>
+                <h4 class="text-xs font-bold">Super Admin</h4>
+                <p class="text-[9px] text-brand-muted">Akses Kontrol Penuh</p>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Sidebar (Sesuai Struktur File Baru) -->
+        <nav class="flex-grow p-4 space-y-2">
+            <a href="./dashboard.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>📊</span> Dashboard
+            </a>
+            <a href="./konser.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>🎭</span> Kelola Event
+            </a>
+            <a href="./landing-page.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>🖥️</span> Edit Landing Page
+            </a>
+            <a href="./users.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold transition bg-brand-primary/10 text-brand-primary rounded-xl">
+                <span>👥</span> Tambah Panitia
+            </a>
+            <a href="./log.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>📑</span> Log Aktivitas
+            </a>
+        </nav>
+
+        <!-- Footer Sidebar -->
+        <div class="p-4 border-t border-gray-900">
+            <a href="/pages/login.html" class="flex items-center justify-center gap-2 bg-red-950/20 border border-red-900/30 hover:bg-red-900/30 text-red-400 py-2.5 rounded-xl text-xs font-bold transition w-full">
+                <span>🚪</span> Log Out
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex flex-col flex-grow lg:pl-64">
+        <main class="p-8 space-y-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight">Manajemen Panitia</h1>
+                    <p class="text-xs text-gray-500">Kelola database, jabatan, dan status akun panitia.</p>
+                </div>
+                <button onclick="toggleModal(true)" class="px-6 py-3 text-xs font-bold transition bg-brand-primary rounded-xl hover:bg-opacity-90">+ Tambah Panitia</button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div class="bg-[#16161a] border border-gray-800 p-6 rounded-2xl space-y-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center justify-center w-10 h-10 text-xs font-bold rounded-full bg-brand-primary/20">BS</div>
+                        <span class="px-2 py-1 bg-green-500/10 text-green-400 text-[9px] font-bold rounded-lg uppercase">Aktif</span>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold">Budi Santoso</h3>
+                        <p class="text-[10px] text-brand-primary font-bold">SC - Ketua Pelaksana</p>
+                    </div>
+                    <button class="w-full bg-red-950/20 text-red-400 hover:bg-red-950/40 py-2 rounded-lg text-[10px] font-bold">Nonaktifkan</button>
+                </div>
+
+                <div class="bg-[#16161a] border border-gray-800 p-6 rounded-2xl space-y-4 opacity-60">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center justify-center w-10 h-10 text-xs font-bold text-gray-500 bg-gray-800 rounded-full">SA</div>
+                        <span class="px-2 py-1 bg-gray-500/10 text-gray-400 text-[9px] font-bold rounded-lg uppercase">Nonaktif</span>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-gray-400">Siti Aminah</h3>
+                        <p class="text-[10px] text-gray-500">OC - Humas</p>
+                    </div>
+                    <button class="w-full bg-green-950/20 text-green-400 hover:bg-green-950/40 py-2 rounded-lg text-[10px] font-bold">Aktifkan Kembali</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="panitiaModal" class="fixed inset-0 z-50 flex items-center justify-center hidden p-4 bg-black/80 backdrop-blur-sm">
+        <div onclick="toggleModal(false)" class="absolute inset-0"></div>
+        <div class="bg-[#16161a] border border-gray-800 rounded-3xl w-full max-w-sm p-8 relative z-10 space-y-4 shadow-2xl">
+            <button onclick="toggleModal(false)" class="absolute text-gray-500 top-4 right-4 hover:text-white">✕</button>
+            <h3 class="text-sm font-bold tracking-wider text-center uppercase">Registrasi Panitia</h3>
+            
+            <form class="space-y-3">
+                <input type="text" placeholder="Nama Lengkap" class="w-full bg-[#0F0F11] border border-gray-800 rounded-xl px-4 py-3 text-xs focus:border-brand-primary outline-none">
+                
+                <select id="roleSelect" onchange="updatePosisi()" class="w-full bg-[#0F0F11] border border-gray-800 rounded-xl px-4 py-3 text-xs outline-none text-white">
+                    <option value="">-- Pilih Posisi (SC/OC) --</option>
+                    <option value="SC">Steering Committee (SC)</option>
+                    <option value="OC">Organizing Committee (OC)</option>
+                </select>
+
+                <input type="text" id="inputPosisi" placeholder="Jabatan OC (Contoh: Humas)" class="hidden w-full bg-[#0F0F11] border border-gray-800 rounded-xl px-4 py-3 text-xs focus:border-brand-primary outline-none">
+
+                <input type="email" placeholder="Email" class="w-full bg-[#0F0F11] border border-gray-800 rounded-xl px-4 py-3 text-xs focus:border-gray-800 outline-none">
+                <input type="password" placeholder="Password" class="w-full bg-[#0F0F11] border border-gray-800 rounded-xl px-4 py-3 text-xs focus:border-gray-800 outline-none">
+                
+                <button type="button" class="w-full py-3 mt-4 text-xs font-bold transition bg-brand-primary rounded-xl hover:bg-opacity-90">Simpan Data</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal(show) { document.getElementById('panitiaModal').classList.toggle('hidden', !show); }
+        
+        function updatePosisi() {
+            const role = document.getElementById('roleSelect').value;
+            const inputPosisi = document.getElementById('inputPosisi');
+            
+            // Logika: Hanya tampilkan jika OC dipilih
+            if (role === 'OC') {
+                inputPosisi.classList.remove('hidden');
+            } else {
+                inputPosisi.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajahi Konser - KanvasSuara</title>
+    <link href="../dist/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0F0F11] text-white font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- NAV BAR -->
+    <nav class="border-b border-gray-900 bg-[#0F0F11]/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center justify-between h-20 px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3">
+              <a href="/" class="flex items-center gap-3 group">
+                        <img src="/assets/img/logo.png" alt="Logo KanvasSuara"
+                            class="object-contain w-8 h-8 transition duration-300 group-hover:scale-105">
+
+                        <span
+                            class="text-sm font-bold tracking-widest text-white transition sm:text-lg group-hover:text-gray-200">KANVAS<span
+                                class="text-brand-primary">SUARA</span></span>
+                    </a>
+            </div>
+            <div class="flex items-center gap-6 text-xs font-semibold text-gray-400">
+                <a href="./user/dashboard.html" class="transition hover:text-white">Dashboard</a>
+                <a href="./user/tiket.html" class="transition hover:text-white">Tiket & Riwayat</a>
+                <a href="./konser.html" class="text-white">Jelajah Konser</a>
+              <a href="./user/profile.html" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-primary/20 border border-brand-primary flex items-center justify-center text-brand-primary text-[9px] sm:text-[10px] font-bold flex-shrink-0">FR</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full px-4 py-6 mx-auto space-y-8 max-w-7xl sm:px-6 lg:px-8">
+        
+        <!-- FEATURED HERO BANNER (Dibuat ringkas di HP agar hemat ruang) -->
+        <div class="relative rounded-2xl md:rounded-3xl overflow-hidden h-[180px] md:h-[350px] shadow-2xl border border-gray-900 group">
+            <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1470&auto=format&fit=crop" alt="Featured Concert" class="w-full h-full object-cover group-hover:scale-[1.01] transition duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0F0F11] via-[#0F0F11]/50 to-transparent"></div>
+            
+            <div class="absolute bottom-4 left-4 md:bottom-8 md:left-8 right-4 space-y-1.5 md:space-y-3 z-20">
+                <div class="inline-flex items-center bg-brand-primary/20 border border-brand-primary/30 text-brand-primary text-[8px] md:text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                    ⚡ Highlight Event
+                </div>
+                <h2 class="text-base font-extrabold tracking-tight text-white md:text-3xl">KanvasSuara Festival 2026</h2>
+                <div class="flex items-center gap-3 pt-1">
+                    <span class="text-[10px] md:text-xs font-bold text-gray-200">IDR 200.000</span>
+                    <a href="./detail-konser.html" class="bg-brand-primary hover:bg-opacity-95 text-white font-bold py-1.5 px-3 md:py-2 md:px-4 rounded-lg text-[9px] md:text-[10px] tracking-wider uppercase transition">
+                        Beli →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEARCH & FILTER BAR (Optimasi Horizontal Scroll di HP) -->
+        <div class="pb-5 space-y-4 border-b border-gray-900">
+            <div class="relative w-full">
+                <input type="text" placeholder="Cari konser atau artis..." class="w-full bg-[#16161a] border border-gray-850 focus:border-brand-primary rounded-xl pl-10 pr-4 py-3 text-xs outline-none transition text-white placeholder-gray-500">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 text-gray-500 absolute left-3.5 top-3.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.637 10.636Z" />
+                </svg>
+            </div>
+
+            <!-- Scrollable Categories (Anti-patah baris di HP) -->
+            <div class="flex items-center gap-2 px-4 pb-1 -mx-4 overflow-x-auto no-scrollbar md:mx-0 md:px-0">
+                <button class="px-4 py-2 text-xs font-bold text-white transition rounded-lg shrink-0 bg-brand-primary">Semua</button>
+                <button class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold transition bg-[#16161a] border border-gray-850 text-gray-400 hover:text-white">Festival</button>
+                <button class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold transition bg-[#16161a] border border-gray-850 text-gray-400 hover:text-white">Indie Pop</button>
+                <button class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold transition bg-[#16161a] border border-gray-850 text-gray-400 hover:text-white">Rock</button>
+                <button class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold transition bg-[#16161a] border border-gray-850 text-gray-400 hover:text-white">Electronic</button>
+            </div>
+        </div>
+
+        <!-- GRID KONSER (Grid 2 kolom yang sangat compact di HP) -->
+        <div class="space-y-4">
+            <h3 class="text-[10px] font-bold uppercase tracking-widest text-brand-primary">Event Mendatang</h3>
+            <div class="grid grid-cols-2 gap-3 md:grid-cols-2 lg:grid-cols-3 md:gap-6">
+                
+                <!-- KARTU 1 (Rhythm & Resonance) -->
+                <div class="bg-[#16161a] border border-gray-900 hover:border-brand-primary/30 rounded-2xl overflow-hidden group shadow-lg flex flex-col justify-between transition-all duration-300">
+                    <div class="relative overflow-hidden h-28 md:h-48 shrink-0">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1074&auto=format&fit=crop" class="object-cover w-full h-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#16161a] to-transparent z-10"></div>
+                        <div class="absolute top-2 left-2 bg-brand-primary text-white text-[7px] md:text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider z-20 shadow">Hot</div>
+                    </div>
+                    <div class="relative z-20 flex flex-col justify-between flex-grow gap-3 p-3 md:p-5">
+                        <div class="space-y-1">
+                            <h3 class="text-xs font-extrabold leading-tight transition md:text-sm group-hover:text-brand-primary line-clamp-1">Rhythm & Resonance</h3>
+                            <p class="text-[9px] md:text-[10px] text-brand-muted truncate">05 Sep • Bandung</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-900 md:flex-row md:justify-between md:items-center">
+                            <span class="text-brand-primary text-[10px] md:text-xs font-black">IDR 180K</span>
+                            <a href="./detail-konser.html" class="w-full md:w-auto text-center bg-[#0F0F11] border border-gray-850 hover:bg-brand-primary hover:border-transparent text-white font-bold py-1.5 px-2 md:px-3 rounded-lg text-[8px] md:text-[9px] uppercase tracking-wider transition">
+                                Pesan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KARTU 2 (Echoes of Indie) -->
+                <div class="bg-[#16161a] border border-gray-900 hover:border-brand-primary/30 rounded-2xl overflow-hidden group shadow-lg flex flex-col justify-between transition-all duration-300">
+                    <div class="relative overflow-hidden h-28 md:h-48 shrink-0">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1170&auto=format&fit=crop" class="object-cover w-full h-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#16161a] to-transparent z-10"></div>
+                    </div>
+                    <div class="relative z-20 flex flex-col justify-between flex-grow gap-3 p-3 md:p-5">
+                        <div class="space-y-1">
+                            <h3 class="text-xs font-extrabold leading-tight transition md:text-sm group-hover:text-brand-primary line-clamp-1">Echoes of Indie</h3>
+                            <p class="text-[9px] md:text-[10px] text-brand-muted truncate">12 Okt • Yogyakarta</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-900 md:flex-row md:justify-between md:items-center">
+                            <span class="text-brand-primary text-[10px] md:text-xs font-black">IDR 150K</span>
+                            <a href="./detail-konser.html" class="w-full md:w-auto text-center bg-[#0F0F11] border border-gray-850 hover:bg-brand-primary hover:border-transparent text-white font-bold py-1.5 px-2 md:px-3 rounded-lg text-[8px] md:text-[9px] uppercase tracking-wider transition">
+                                Pesan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-gray-900 bg-[#0F0F11] py-8 text-center text-xs text-brand-muted">
+        <p>&copy; 2026 KANVASSUARA Platform. Hak Cipta Dilindungi.</p>
+    </footer>
+
+</body>
+</html>

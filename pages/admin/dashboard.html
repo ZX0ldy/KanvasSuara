@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - KanvasSuara</title>
+    <link href="../../dist/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN untuk Grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-[#0F0F11] text-white font-sans antialiased min-h-screen flex">
+
+    <!-- SIDEBAR (Kiri) -->
+    <aside class="hidden lg:flex flex-col w-64 bg-[#16161a] border-r border-gray-900 min-h-screen fixed left-0 top-0 z-40">
+        <!-- Logo Header -->
+        <div class="flex items-center h-20 gap-3 px-6 border-b border-gray-900">
+            <img src="../../assets/img/logo.png" alt="Logo KanvasSuara" class="object-contain w-7 h-7">
+            <span class="text-xs font-bold tracking-widest text-white">KANVAS<span class="text-brand-primary">SUARA</span></span>
+        </div>
+
+        <!-- Profil Ringkas Admin -->
+        <div class="flex items-center gap-3 p-4 border-b border-gray-900">
+            <div class="flex items-center justify-center text-xs font-bold border rounded-full w-9 h-9 bg-brand-primary/10 border-brand-primary text-brand-primary">
+                AD
+            </div>
+            <div>
+                <h4 class="text-xs font-bold">Super Admin</h4>
+                <p class="text-[9px] text-brand-muted">Akses Kontrol Penuh</p>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Sidebar (Sesuai Struktur File Baru) -->
+        <nav class="flex-grow p-4 space-y-2">
+            <a href="./dashboard.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold transition bg-brand-primary/10 text-brand-primary rounded-xl">
+                <span>📊</span> Dashboard
+            </a>
+            <a href="./konser.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>🎭</span> Kelola Event
+            </a>
+            <a href="./landing-page.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>🖥️</span> Edit Landing Page
+            </a>
+            <a href="./users.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>👥</span> Tambah Panitia
+            </a>
+            <a href="./log.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>📑</span> Log Aktivitas
+            </a>
+        </nav>
+
+        <!-- Footer Sidebar -->
+        <div class="p-4 border-t border-gray-900">
+            <a href="/pages/login.html" class="flex items-center justify-center gap-2 bg-red-950/20 border border-red-900/30 hover:bg-red-900/30 text-red-400 py-2.5 rounded-xl text-xs font-bold transition w-full">
+                <span>🚪</span> Log Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- CONTENT AREA (Kanan) -->
+    <div class="flex flex-col flex-grow min-h-screen lg:pl-64">
+        
+        <!-- TOPBAR MOBILE -->
+        <header class="h-20 border-b border-gray-900 bg-[#0F0F11]/90 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3 lg:hidden">
+                <img src="../../assets/img/logo.png" alt="Logo" class="w-6 h-6">
+                <span class="text-xs font-bold tracking-widest">KANVAS<span class="text-brand-primary">SUARA</span></span>
+            </div>
+            <div class="hidden lg:block">
+                <h2 class="text-sm font-bold text-gray-400">Pusat Kendali Utama <span class="text-white">Administrator</span> 🔑</h2>
+            </div>
+
+            <!-- Menu navigasi cepat mobile -->
+            <div class="flex items-center gap-2 lg:hidden text-[9px] font-semibold">
+                <a href="./dashboard.html" class="px-2 py-1 rounded text-brand-primary bg-brand-primary/10">Dash</a>
+                <a href="./konser.html" class="px-2 py-1 text-gray-400">Event</a>
+                <a href="./users.html" class="px-2 py-1 text-gray-400">Panitia</a>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="flex-grow p-4 space-y-6 sm:p-6 lg:p-8">
+            
+            <!-- HEADER PAGE -->
+            <div>
+                <h1 class="text-lg font-bold tracking-tight sm:text-xl">Ringkasan Sistem</h1>
+                <p class="mt-1 text-xs text-brand-muted">Pantau statistik event, panitia, dan total penjualan tiket pertunjukan.</p>
+            </div>
+
+            <!-- KARTU STATISTIK (Hanya jumlah, tidak ada nominal rupiah) -->
+            <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                
+                <!-- Stat 1: Total Tiket Terjual -->
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 space-y-2">
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Total Tiket Terjual</p>
+                    <h3 class="text-xl font-black sm:text-2xl text-brand-primary">184 Tiket</h3>
+                    <p class="text-[9px] text-emerald-400 font-semibold">⚡ Update real-time</p>
+                </div>
+
+                <!-- Stat 2: Total Panitia Aktif -->
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 space-y-2">
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Panitia Terdaftar</p>
+                    <h3 class="text-xl font-black text-white sm:text-2xl">8 Anggota</h3>
+                    <p class="text-[9px] text-gray-500">Dikelola di menu 'Tambah Panitia'</p>
+                </div>
+
+                <!-- Stat 3: Event Coming Soon -->
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 space-y-2">
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Draft Event (Coming Soon)</p>
+                    <h3 class="text-xl font-black text-purple-400 sm:text-2xl">3 Event</h3>
+                    <p class="text-[9px] text-gray-500">Menunggu aksi edit panitia</p>
+                </div>
+
+                <!-- Stat 4: Total Log Hari Ini -->
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 space-y-2">
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Aktivitas Hari Ini</p>
+                    <h3 class="text-xl font-black sm:text-2xl text-amber-500">14 Log</h3>
+                    <p class="text-[9px] text-gray-500">Log sistem berjalan normal</p>
+                </div>
+
+            </div>
+
+            <!-- GRAPHS SECTION (CHART.JS) -->
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                <!-- Grafik Utama: Penjualan Tiket Mingguan (Makan Space 2 Kolom) -->
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 lg:col-span-2 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold tracking-wider text-gray-400 uppercase">Grafik Penjualan Tiket</h3>
+                        <span class="text-[10px] bg-brand-primary/10 text-brand-primary font-bold px-2.5 py-0.5 rounded-full">Minggu Ini</span>
+                    </div>
+                    <div class="relative h-[250px] w-full">
+                        <canvas id="chartPenjualan"></canvas>
+                    </div>
+                </div>
+
+                <!-- Grafik Kategori Pertunjukan Terfavorit (Makan Space 1 Kolom) -->
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 space-y-4 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold tracking-wider text-gray-400 uppercase">Proporsi Kategori</h3>
+                        <span class="text-[10px] text-gray-500 font-medium">Berdasarkan Tiket Terjual</span>
+                    </div>
+                    <div class="relative h-[180px] w-full flex justify-center">
+                        <canvas id="chartKategori"></canvas>
+                    </div>
+                    <div class="flex justify-around text-[10px] text-gray-400 font-medium pt-2 border-t border-gray-900">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-brand-primary rounded-full"></span> Teater</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-purple-500 rounded-full"></span> Musik</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-gray-900 bg-[#0F0F11] py-6 text-center text-[10px] text-brand-muted mt-auto">
+            <p>&copy; 2026 KANVASSUARA Admin. Hak Cipta Dilindungi.</p>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT UNTUK GENERATE GRAPHS DENGAN CHART.JS -->
+    <script>
+        // Setup Chart 1: Line Chart Penjualan Tiket
+        const ctxPenjualan = document.getElementById('chartPenjualan').getContext('2d');
+        new Chart(ctxPenjualan, {
+            type: 'line',
+            data: {
+                labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+                datasets: [{
+                    label: 'Tiket Terjual',
+                    data: [12, 19, 3, 25, 45, 50, 30],
+                    borderColor: '#9333ea', // Brand color / Purple
+                    backgroundColor: 'rgba(147, 51, 234, 0.1)',
+                    borderWidth: 2.5,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#9ca3af', font: { size: 10 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#9ca3af', font: { size: 10 } }
+                    }
+                }
+            }
+        });
+
+        // Setup Chart 2: Doughnut Chart Kategori
+        const ctxKategori = document.getElementById('chartKategori').getContext('2d');
+        new Chart(ctxKategori, {
+            type: 'doughnut',
+            data: {
+                labels: ['Teater', 'Musik'],
+                datasets: [{
+                    data: [110, 74],
+                    backgroundColor: ['#9333ea', '#a855f7'], // Variasi warna ungu/brand
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

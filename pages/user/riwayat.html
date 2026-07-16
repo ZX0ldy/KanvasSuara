@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Transaksi - KanvasSuara</title>
+    <link href="../../dist/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0F0F11] text-white font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <nav class="border-b border-gray-900 bg-[#0F0F11]/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center justify-between h-20 px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3">
+              <a href="/" class="flex items-center gap-3 group">
+                        <img src="/assets/img/logo.png" alt="Logo KanvasSuara"
+                            class="object-contain w-8 h-8 transition duration-300 group-hover:scale-105">
+
+                        <span
+                            class="text-sm font-bold tracking-widest text-white transition sm:text-lg group-hover:text-gray-200">KANVAS<span
+                                class="text-brand-primary">SUARA</span></span>
+                    </a>
+            </div>
+            <div class="flex items-center gap-6 text-xs font-semibold text-gray-400">
+                <a href="./dashboard.html" class="transition hover:text-white">Dashboard</a>
+                <a href="./tiket.html" class="transition hover:text-white">Tiket Saya</a>
+                <a href="./riwayat.html" class="text-white">Riwayat</a>
+                <a href="../konser.html" class="transition hover:text-white">Jelajah Konser</a>
+              <a href="./profile.html" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-primary/20 border border-brand-primary flex items-center justify-center text-brand-primary text-[9px] sm:text-[10px] font-bold flex-shrink-0">FR</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-4xl px-4 py-10 mx-auto space-y-8 sm:px-6 lg:px-8">
+        
+        <div class="space-y-1">
+            <h1 class="text-xl font-extrabold tracking-tight">Riwayat Transaksi</h1>
+            <p class="text-xs text-brand-muted">Pantau status pembayaran, tagihan aktif, serta riwayat pembelian tiket Anda.</p>
+        </div>
+
+        <div class="space-y-4">
+            
+            <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 md:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-green-500/10 text-green-500 border border-green-500/20 text-[9px] px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">Berhasil</span>
+                        <span class="text-[10px] font-mono text-gray-500">TX-20260716-00891</span>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold tracking-tight">KanvasSuara Festival 2026</h3>
+                        <p class="text-[11px] text-brand-muted mt-0.5">18 Okt 2026 • 1 Tiket (Festival - GA)</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between w-full gap-6 pt-3 border-t border-gray-900 md:justify-end md:w-auto md:pt-0 md:border-t-0">
+                    <div class="text-left md:text-right">
+                        <p class="text-[9px] text-brand-muted uppercase font-semibold">Total Bayar</p>
+                        <p class="text-sm font-extrabold text-white mt-0.5">IDR 202.000</p>
+                    </div>
+                    <a href="../eticket.html" class="bg-[#0F0F11] border border-gray-850 hover:border-brand-primary/40 text-white font-semibold py-2 px-4 rounded-xl text-xs transition">
+                        E-Ticket →
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 md:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-red-500/10 text-red-500 border border-red-500/20 text-[9px] px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">Kedaluwarsa</span>
+                        <span class="text-[10px] font-mono text-gray-500">TX-20260510-00432</span>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold tracking-tight text-gray-400">Echoes of Indie Fest</h3>
+                        <p class="text-[11px] text-brand-muted mt-0.5">12 Okt 2026 • 1 Tiket (VIP Access)</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between w-full gap-6 pt-3 border-t border-gray-900 md:justify-end md:w-auto md:pt-0 md:border-t-0">
+                    <div class="text-left md:text-right">
+                        <p class="text-[9px] text-brand-muted uppercase font-semibold">Total Bayar</p>
+                        <p class="text-sm font-extrabold text-gray-500 mt-0.5">IDR 352.000</p>
+                    </div>
+                    <button disabled class="px-4 py-2 text-xs font-semibold text-gray-600 bg-transparent border border-gray-900 opacity-50 cursor-not-allowed rounded-xl">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="border-t border-gray-900 bg-[#0F0F11] py-8 text-center text-xs text-brand-muted">
+        <p>&copy; 2026 KANVASSUARA Platform. Hak Cipta Dilindungi.</p>
+    </footer>
+
+</body>
+</html>

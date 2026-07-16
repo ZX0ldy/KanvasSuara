@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiket & Transaksi - KanvasSuara</title>
+    <link href="../../dist/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0F0F11] text-white font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <nav class="border-b border-gray-900 bg-[#0F0F11]/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center justify-between h-20 px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3">
+              <a href="/" class="flex items-center gap-3 group">
+                        <img src="/assets/img/logo.png" alt="Logo KanvasSuara"
+                            class="object-contain w-8 h-8 transition duration-300 group-hover:scale-105">
+
+                        <span
+                            class="text-sm font-bold tracking-widest text-white transition sm:text-lg group-hover:text-gray-200">KANVAS<span
+                                class="text-brand-primary">SUARA</span></span>
+                    </a>
+            </div>
+            <div class="flex items-center gap-6 text-xs font-semibold text-gray-400">
+                <a href="./dashboard.html" class="transition hover:text-white">Dashboard</a>
+                <a href="./tiket.html" class="text-white">Tiket & Riwayat</a>
+                <a href="../konser.html" class="transition hover:text-white">Jelajah Konser</a>
+              <a href="./profile.html" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-primary/20 border border-brand-primary flex items-center justify-center text-brand-primary text-[9px] sm:text-[10px] font-bold flex-shrink-0">FR</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-4xl px-4 py-10 mx-auto space-y-8 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div class="space-y-1">
+                <h1 class="text-xl font-extrabold tracking-tight">Kotak Tiket & Transaksi</h1>
+                <p class="text-xs text-brand-muted">Akses tiket aktif Anda atau pantau status pembayaran yang lalu di satu tempat.</p>
+            </div>
+            
+            <div class="bg-[#16161a] p-1 rounded-xl border border-gray-900 flex self-start sm:self-center">
+                <button onclick="switchTab('aktif')" id="btn-aktif" class="px-4 py-2 text-xs font-bold text-white transition rounded-lg bg-brand-primary">
+                    Tiket Aktif (1)
+                </button>
+                <button onclick="switchTab('riwayat')" id="btn-riwayat" class="px-4 py-2 text-xs font-bold text-gray-400 transition rounded-lg hover:text-white">
+                    Riwayat Transaksi (2)
+                </button>
+            </div>
+        </div>
+
+        <div id="panel-aktif" class="space-y-6">
+            <div class="bg-[#16161a] border border-gray-900 rounded-3xl overflow-hidden shadow-xl flex flex-col md:flex-row items-stretch">
+                <div class="flex-grow p-6 space-y-4 md:p-8">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-brand-primary/10 text-brand-primary border border-brand-primary/25 text-[9px] px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">Festival - GA</span>
+                        <span class="bg-green-500/10 text-green-500 border border-green-500/20 text-[9px] px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">Masa Aktif</span>
+                    </div>
+                    <div class="space-y-1">
+                        <h2 class="text-lg font-bold tracking-tight">KanvasSuara Festival 2026</h2>
+                        <p class="text-xs text-brand-muted">Diselenggarakan pada tanggal 18 Oktober 2026</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 pt-4 text-xs text-gray-400 border-t border-gray-900">
+                        <div>
+                            <p class="text-[9px] text-brand-muted uppercase font-semibold">Nama Tamu</p>
+                            <p class="font-bold text-white mt-0.5">Fajar Ramadhan</p>
+                        </div>
+                        <div>
+                            <p class="text-[9px] text-brand-muted uppercase font-semibold">Lokasi Venue</p>
+                            <p class="font-bold text-white mt-0.5">Stadion Utama, JKT</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between px-6 bg-transparent select-none md:flex-col md:px-0 md:py-4">
+                    <div class="hidden md:block w-8 h-4 bg-[#0F0F11] rounded-b-full border-b border-x border-gray-900 -mt-4"></div>
+                    <div class="md:hidden w-4 h-8 bg-[#0F0F11] rounded-r-full border-r border-y border-gray-900 -ml-6"></div>
+                    
+                    <div class="flex items-center justify-center flex-grow w-full mx-3 md:mx-0 md:my-3">
+                        <svg class="w-full md:w-[2px] h-[2px] md:h-full min-h-[12px]" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="0" y1="0" x2="100%" y2="100%" stroke="#1F2937" stroke-width="2" stroke-dasharray="5,5"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="hidden md:block w-8 h-4 bg-[#0F0F11] rounded-t-full border-t border-x border-gray-900 -mb-4"></div>
+                    <div class="md:hidden w-4 h-8 bg-[#0F0F11] rounded-l-full border-l border-y border-gray-900 -mr-6"></div>
+                </div>
+
+                <div class="p-6 md:p-8 bg-[#0F0F11]/30 flex flex-col items-center justify-center min-w-[220px] space-y-3">
+                    <div class="p-2 bg-white rounded-xl">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=KS-2026-FAJAR-89102" alt="QR Code" class="w-24 h-24">
+                    </div>
+                    <a href="../eticket.html" class="w-full text-center bg-[#0F0F11] hover:bg-[#16161a] border border-gray-850 hover:border-brand-primary/40 text-white font-bold py-2.5 rounded-xl text-[10px] tracking-wider uppercase transition">
+                        Buka E-Ticket →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="panel-riwayat" class="hidden space-y-4">
+            
+            <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 md:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-green-500/10 text-green-500 border border-green-500/20 text-[9px] px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">Berhasil</span>
+                        <span class="text-[10px] font-mono text-gray-500">TX-20260716-00891</span>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold tracking-tight">KanvasSuara Festival 2026</h3>
+                        <p class="text-[11px] text-brand-muted mt-0.5">18 Okt 2026 • 1 Tiket (Festival - GA)</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between w-full gap-6 pt-3 border-t border-gray-900 md:justify-end md:w-auto md:pt-0 md:border-t-0">
+                    <div class="text-left md:text-right">
+                        <p class="text-[9px] text-brand-muted uppercase font-semibold">Total Bayar</p>
+                        <p class="text-sm font-extrabold text-white mt-0.5">IDR 202.000</p>
+                    </div>
+                    <a href="../eticket.html" class="bg-[#0F0F11] border border-gray-850 hover:border-brand-primary/40 text-white font-semibold py-2 px-4 rounded-xl text-xs transition">
+                        E-Ticket →
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 md:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-red-500/10 text-red-500 border border-red-500/20 text-[9px] px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">Kedaluwarsa</span>
+                        <span class="text-[10px] font-mono text-gray-500">TX-20260510-00432</span>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold tracking-tight text-gray-400">Echoes of Indie Fest</h3>
+                        <p class="text-[11px] text-brand-muted mt-0.5">12 Okt 2026 • 1 Tiket (VIP Access)</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between w-full gap-6 pt-3 border-t border-gray-900 md:justify-end md:w-auto md:pt-0 md:border-t-0">
+                    <div class="text-left md:text-right">
+                        <p class="text-[9px] text-brand-muted uppercase font-semibold">Total Bayar</p>
+                        <p class="text-sm font-extrabold text-gray-500 mt-0.5">IDR 352.000</p>
+                    </div>
+                    <button disabled class="px-4 py-2 text-xs font-semibold text-gray-600 bg-transparent border border-gray-900 cursor-not-allowed opacity-40 rounded-xl">
+                        Expired
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="border-t border-gray-900 bg-[#0F0F11] py-8 text-center text-xs text-brand-muted">
+        <p>&copy; 2026 KANVASSUARA Platform. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script>
+        function switchTab(tab) {
+            const panelAktif = document.getElementById('panel-aktif');
+            const panelRiwayat = document.getElementById('panel-riwayat');
+            const btnAktif = document.getElementById('btn-aktif');
+            const btnRiwayat = document.getElementById('btn-riwayat');
+
+            if (tab === 'aktif') {
+                panelAktif.classList.remove('hidden');
+                panelRiwayat.classList.add('hidden');
+                
+                btnAktif.className = "px-4 py-2 rounded-lg text-xs font-bold transition bg-brand-primary text-white";
+                btnRiwayat.className = "px-4 py-2 rounded-lg text-xs font-bold transition text-gray-400 hover:text-white";
+            } else {
+                panelAktif.classList.add('hidden');
+                panelRiwayat.classList.remove('hidden');
+                
+                btnAktif.className = "px-4 py-2 rounded-lg text-xs font-bold transition text-gray-400 hover:text-white";
+                btnRiwayat.className = "px-4 py-2 rounded-lg text-xs font-bold transition bg-brand-primary text-white";
+            }
+        }
+    </script>
+
+</body>
+</html>

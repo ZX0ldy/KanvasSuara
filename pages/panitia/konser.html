@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Event - KanvasSuara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0F0F11; }
+        .nav-active { background-color: rgba(244, 63, 94, 0.1); border-left: 4px solid #f43f5e; color: #f43f5e !important; }
+        .modal-backdrop { background-color: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Header Mobile -->
+    <div class="lg:hidden flex items-center justify-between p-4 border-b border-gray-900 bg-[#0F0F11] sticky top-0 z-30">
+        <div class="flex items-center gap-2">
+            <img src="../../assets/img/logo.png" class="object-contain w-6 h-6">
+            <span class="text-sm font-bold tracking-widest">KANVAS<span class="text-[#f43f5e]">SUARA</span></span>
+        </div>
+        <button onclick="toggleSidebar()" class="text-xl"><i class="bi bi-list"></i></button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed top-0 left-0 w-64 h-full bg-[#16161a] border-r border-gray-900 p-6 flex flex-col z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+        <div class="flex items-center gap-3 mb-10">
+            <img src="../../assets/img/logo.png" class="object-contain w-7 h-7">
+            <span class="text-xs font-bold tracking-widest text-white">KANVAS<span class="text-[#f43f5e]">SUARA</span></span>
+        </div>
+
+        <div class="bg-[#0F0F11] p-4 rounded-xl border border-gray-800 mb-8 flex items-center gap-3">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-[#f43f5e] flex items-center justify-center font-bold text-white text-sm">AS</div>
+            <div class="min-w-0">
+                <h4 class="text-xs font-bold truncate">Ahmad Santoso</h4>
+                <p class="text-[10px] text-gray-500">Divisi Humas</p>
+                <p class="text-[9px] text-gray-400 truncate mt-0.5">ahmad.santoso@kanvassuara.com</p>
+            </div>
+        </div>
+
+        <nav class="flex-grow space-y-2">
+            <a href="dashboard.html" class="flex items-center gap-3 p-3 text-xs font-bold text-gray-400 transition rounded-lg hover:bg-gray-900"><i class="bi bi-bar-chart-fill"></i> Dashboard</a>
+            <a href="konser.html" class="flex items-center gap-3 p-3 text-xs font-bold text-white transition rounded-lg nav-active"><i class="bi bi-calendar-event"></i> Edit Event</a>
+            <a href="pembayaran.html" class="flex items-center gap-3 p-3 text-xs font-bold text-gray-400 transition rounded-lg hover:bg-gray-900"><i class="bi bi-credit-card"></i> Transaksi</a>
+        </nav>
+
+        <button onclick="openScanModal()" class="lg:hidden flex items-center justify-center gap-2 bg-[#f43f5e] text-xs font-bold py-3 rounded-lg mt-4">
+            <i class="bi bi-qr-code-scan"></i> Scan Tiket
+        </button>
+    </aside>
+
+    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 z-40 hidden lg:hidden bg-black/50"></div>
+
+    <main class="p-5 lg:p-8 lg:ml-64">
+
+        <!-- ======================= VIEW 1: DAFTAR EVENT ======================= -->
+        <div id="viewList">
+            <div class="mb-8">
+                <h1 class="text-xl font-bold">Pilih Event yang Dikelola</h1>
+                <p class="mt-1 text-xs text-gray-500">Semua event ini dibuat oleh Admin. Pilih salah satu untuk mengatur tiket, gambar, denah, dan status penjualannya.</p>
+            </div>
+
+            <div id="eventGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+        </div>
+
+        <!-- ======================= VIEW 2: KELOLA EVENT ======================= -->
+        <div id="viewManage" class="hidden">
+            <button onclick="backToList()" class="flex items-center gap-2 mb-6 text-xs font-bold text-gray-400 hover:text-white">
+                <i class="bi bi-arrow-left"></i> Kembali ke Daftar Event
+            </button>
+
+            <!-- Event Card -->
+            <div class="mb-6 bg-[#16161a] p-6 rounded-2xl border border-gray-800 flex flex-col md:flex-row items-center gap-6">
+                <div class="relative w-full h-32 md:w-48 shrink-0">
+                    <img id="eventImagePreview" src="" class="hidden object-cover w-full h-full rounded-xl">
+                    <div id="eventImagePlaceholder" class="flex items-center justify-center w-full h-32 bg-gray-800 rounded-xl">
+                        <i class="text-2xl text-gray-600 bi bi-image"></i>
+                    </div>
+                    <label class="absolute flex items-center justify-center w-8 h-8 text-xs bg-black rounded-full cursor-pointer bottom-2 right-2 bg-opacity-70 hover:bg-opacity-100">
+                        <i class="bi bi-camera-fill"></i>
+                        <input type="file" accept="image/*" class="hidden" onchange="previewEventImage(event)">
+                    </label>
+                </div>
+                <div class="flex-grow text-center md:text-left">
+                    <p class="text-[10px] font-bold text-[#f43f5e] mb-1" id="manageKategori">MUSIK</p>
+                    <h1 id="manageNama" class="mb-2 text-xl font-bold">-</h1>
+                    <p class="text-xs text-gray-500" id="manageTanggal">-</p>
+                </div>
+            </div>
+
+            <!-- Status Penjualan -->
+            <div class="mb-8 bg-[#16161a] p-6 rounded-2xl border border-gray-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div id="statusIcon" class="flex items-center justify-center w-11 h-11 rounded-xl bg-purple-500/10 shrink-0">
+                        <i id="statusIconGlyph" class="text-lg text-purple-400 bi bi-hourglass-split"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold">Status Penjualan: <span id="statusLabel" class="text-purple-400">Coming Soon</span></p>
+                        <p class="text-[11px] text-gray-500 mt-0.5" id="statusHint">Publik belum bisa membeli tiket. Siapkan jenis tiket & denah dulu, aktifkan saat sudah siap.</p>
+                    </div>
+                </div>
+                <button onclick="toggleEventStatus()" id="statusToggleBtn" class="shrink-0 bg-[#f43f5e] hover:bg-rose-600 transition text-xs font-bold px-5 py-3 rounded-xl flex items-center gap-2">
+                    <i class="bi bi-play-circle-fill"></i> Aktifkan Penjualan
+                </button>
+            </div>
+
+            <!-- Manajemen Tiket -->
+            <div class="bg-[#16161a] p-6 rounded-2xl border border-gray-800 mb-8">
+                <div class="flex items-center justify-between mb-1">
+                    <h2 class="text-sm font-bold">Manajemen Tiket</h2>
+                    <button onclick="openTicketModal()" class="text-[11px] font-bold text-[#f43f5e] flex items-center gap-1 hover:text-rose-400">
+                        <i class="bi bi-plus-circle-fill"></i> Tambah Jenis Tiket
+                    </button>
+                </div>
+                <p class="mb-6 text-[11px] text-gray-500">Bisa diedit kapan saja, tidak terpengaruh status penjualan di atas.</p>
+                <div id="ticketList" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+            </div>
+
+            <!-- Denah Tempat Duduk / Panggung -->
+            <div class="bg-[#16161a] p-6 rounded-2xl border border-gray-800">
+                <h2 class="mb-1 text-sm font-bold">Denah Panggung & Tempat Duduk</h2>
+                <p class="mb-6 text-[11px] text-gray-500">Setiap venue punya bentuk panggung dan denah kursi berbeda, jadi cukup unggah gambar/PDF denah untuk masing-masing jenis tiket.</p>
+                <div id="layoutList" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <button id="scanFab" onclick="openScanModal()" class="fixed bottom-8 right-8 z-[100] bg-[#f43f5e] w-14 h-14 rounded-full shadow-lg shadow-[#f43f5e]/20 hover:scale-105 transition-transform hidden items-center justify-center">
+        <i class="text-xl text-white bi bi-qr-code-scan"></i>
+    </button>
+
+    <!-- Modal Tambah/Edit Tiket -->
+    <div id="ticketModal" class="fixed inset-0 z-[200] hidden items-center justify-center modal-backdrop p-4">
+        <div class="bg-[#16161a] border border-gray-800 rounded-2xl w-full max-w-md p-6 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeTicketModal()" class="absolute text-gray-500 top-4 right-4 hover:text-white"><i class="bi bi-x-lg"></i></button>
+            <h3 id="ticketModalTitle" class="mb-5 text-sm font-bold">Tambah Jenis Tiket</h3>
+
+            <div class="mb-4">
+                <label class="block mb-2 text-[11px] text-gray-500">Gambar Tiket</label>
+                <label class="flex flex-col items-center justify-center border border-gray-700 border-dashed cursor-pointer h-28 rounded-xl hover:border-gray-500">
+                    <img id="ticketImgPreview" src="" class="hidden object-cover w-full h-full rounded-xl">
+                    <div id="ticketImgPlaceholder" class="flex flex-col items-center gap-1 text-gray-600">
+                        <i class="text-xl bi bi-cloud-arrow-up"></i>
+                        <span class="text-[10px]">Klik untuk unggah gambar</span>
+                    </div>
+                    <input type="file" accept="image/*" class="hidden" onchange="previewTicketImage(event)">
+                </label>
+            </div>
+
+            <div class="mb-4">
+                <label class="block mb-2 text-[11px] text-gray-500">Nama Jenis Tiket</label>
+                <input id="ticketNama" type="text" placeholder="Contoh: VIP, Reguler, Presale" class="w-full bg-[#0F0F11] border border-gray-800 rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-[#f43f5e]">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block mb-2 text-[11px] text-gray-500">Harga (Rp)</label>
+                    <input id="ticketHarga" type="number" placeholder="750000" class="w-full bg-[#0F0F11] border border-gray-800 rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-[#f43f5e]">
+                </div>
+                <div>
+                    <label class="block mb-2 text-[11px] text-gray-500">Kuota</label>
+                    <input id="ticketKuota" type="number" placeholder="100" class="w-full bg-[#0F0F11] border border-gray-800 rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-[#f43f5e]">
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <label class="block mb-2 text-[11px] text-gray-500">Warna Label</label>
+                <div id="colorPicker" class="flex gap-2"></div>
+            </div>
+
+            <button onclick="saveTicket()" class="w-full bg-[#f43f5e] py-3 rounded-xl text-xs font-bold hover:bg-rose-600 transition">Simpan Jenis Tiket</button>
+        </div>
+    </div>
+
+    <!-- Modal Lihat Denah Full -->
+    <div id="viewLayoutModal" class="fixed inset-0 z-[200] hidden items-center justify-center modal-backdrop p-4">
+        <div class="bg-[#16161a] border border-gray-800 rounded-2xl w-full max-w-2xl p-4 relative">
+            <button onclick="closeViewLayout()" class="absolute z-10 flex items-center justify-center w-8 h-8 text-gray-500 rounded-full top-6 right-6 hover:text-white bg-black/60"><i class="bi bi-x-lg"></i></button>
+            <img id="viewLayoutImg" src="" class="hidden object-contain w-full rounded-xl max-h-[75vh]">
+            <iframe id="viewLayoutPdf" src="" class="hidden w-full h-[75vh] rounded-xl bg-white"></iframe>
+        </div>
+    </div>
+
+    <!-- Modal Scan QR -->
+    <div id="scanModal" class="fixed inset-0 z-[200] hidden items-center justify-center modal-backdrop p-4">
+        <div class="bg-[#16161a] border border-gray-800 rounded-2xl w-full max-w-sm p-6 relative">
+            <button onclick="closeScanModal()" class="absolute text-gray-500 top-4 right-4 hover:text-white"><i class="bi bi-x-lg"></i></button>
+            <h3 class="mb-1 text-sm font-bold">Scan Tiket Masuk</h3>
+            <p class="mb-4 text-[11px] text-gray-500">Di HP, browser akan otomatis minta kamera belakang. Di laptop/PC akan pakai webcam yang tersedia.</p>
+
+            <div class="relative overflow-hidden bg-[#0F0F11] rounded-xl border border-gray-800 aspect-square mb-4">
+                <video id="scanVideo" class="absolute inset-0 hidden object-cover w-full h-full" playsinline muted></video>
+                <canvas id="scanCanvas" class="hidden"></canvas>
+                <div id="scanPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                    <i class="text-4xl text-gray-700 bi bi-camera-video-off"></i>
+                    <p class="text-[10px] text-gray-600 px-6 text-center">Kamera belum aktif</p>
+                </div>
+            </div>
+
+            <div id="scanResult" class="hidden p-3 mb-4 text-xs rounded-xl"></div>
+
+            <button id="scanBtn" onclick="startCamera()" class="w-full bg-[#f43f5e] py-3 rounded-xl text-xs font-bold hover:bg-rose-600 transition">
+                <i class="mr-1 bi bi-camera-fill"></i> Buka Kamera
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('overlay').classList.toggle('hidden');
+        }
+
+        // ===================================================================
+        // DATA: semua event dibuat oleh Admin. Panitia bisa pegang lebih dari satu.
+        // ===================================================================
+        let events = [
+            {
+                id: 'ev1',
+                nama: 'Konser Kanvas Suara 2026',
+                kategori: 'MUSIK',
+                tanggal: '20 Des 2026',
+                status: 'aktif',
+                gambar: null,
+                tiketTypes: [
+                    { id: 't1', nama: 'VIP', harga: 750000, kuota: 24, terjual: 12, color: '#f43f5e', img: null, layout: null, layoutType: null },
+                    { id: 't2', nama: 'Reguler', harga: 250000, kuota: 40, terjual: 18, color: '#3b82f6', img: null, layout: null, layoutType: null },
+                ]
+            },
+            {
+                id: 'ev2',
+                nama: 'Simfoni Distorsi Kontemporer',
+                kategori: 'MUSIK',
+                tanggal: '15 Agt 2026',
+                status: 'coming_soon',
+                gambar: null,
+                tiketTypes: [
+                    { id: 't3', nama: 'Presale', harga: 150000, kuota: 50, terjual: 0, color: '#22c55e', img: null, layout: null, layoutType: null },
+                ]
+            },
+            {
+                id: 'ev3',
+                nama: 'Monolog Kala: Di Balik Topeng Badut',
+                kategori: 'TEATER',
+                tanggal: '22 Sep 2026',
+                status: 'coming_soon',
+                gambar: null,
+                tiketTypes: []
+            },
+        ];
+
+        let currentEventId = null;
+        function currentEvent() { return events.find(e => e.id === currentEventId); }
+
+        // ===================================================================
+        // VIEW 1: Daftar Event
+        // ===================================================================
+        function statusBadgeHtml(status) {
+            return status === 'aktif'
+                ? '<span class="bg-green-500/10 text-green-400 text-[10px] font-bold px-3 py-1 rounded-full"><i class="mr-1 bi bi-check-circle-fill"></i>Bisa Dibeli</span>'
+                : '<span class="bg-purple-500/10 text-purple-400 text-[10px] font-bold px-3 py-1 rounded-full"><i class="mr-1 bi bi-hourglass-split"></i>Coming Soon</span>';
+        }
+
+        function renderEventGrid() {
+            const grid = document.getElementById('eventGrid');
+            grid.innerHTML = events.map(ev => {
+                const totalTerjual = ev.tiketTypes.reduce((a, t) => a + t.terjual, 0);
+                const totalKuota = ev.tiketTypes.reduce((a, t) => a + t.kuota, 0);
+                return `
+                <div class="bg-[#16161a] rounded-2xl border border-gray-800 overflow-hidden flex flex-col">
+                    <div class="relative flex items-center justify-center bg-gray-800 h-36">
+                        ${ev.gambar ? `<img src="${ev.gambar}" class="object-cover w-full h-full">` : `<i class="text-3xl text-gray-600 bi bi-image"></i>`}
+                        <div class="absolute top-3 right-3">${statusBadgeHtml(ev.status)}</div>
+                    </div>
+                    <div class="flex flex-col flex-grow p-5">
+                        <p class="text-[10px] font-bold text-[#f43f5e] mb-1">${ev.kategori}</p>
+                        <h3 class="mb-1 text-sm font-bold">${ev.nama}</h3>
+                        <p class="text-[11px] text-gray-500 mb-4"><i class="mr-1 bi bi-calendar3"></i>${ev.tanggal}</p>
+                        <p class="text-[11px] text-gray-500 mb-4 mt-auto">${ev.tiketTypes.length} jenis tiket &middot; ${totalTerjual}/${totalKuota} terjual</p>
+                        <button onclick="openEvent('${ev.id}')" class="w-full bg-[#f43f5e] hover:bg-rose-600 transition py-2.5 rounded-lg text-xs font-bold">Kelola Event</button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function openEvent(id) {
+            currentEventId = id;
+            document.getElementById('viewList').classList.add('hidden');
+            document.getElementById('viewManage').classList.remove('hidden');
+            document.getElementById('scanFab').classList.remove('hidden');
+            document.getElementById('scanFab').classList.add('flex');
+            renderManageView();
+            window.scrollTo({ top: 0 });
+        }
+
+        function backToList() {
+            document.getElementById('viewManage').classList.add('hidden');
+            document.getElementById('viewList').classList.remove('hidden');
+            document.getElementById('scanFab').classList.add('hidden');
+            document.getElementById('scanFab').classList.remove('flex');
+            currentEventId = null;
+            renderEventGrid();
+        }
+
+        // ===================================================================
+        // VIEW 2: Kelola Event (data disaring dari currentEvent())
+        // ===================================================================
+        function renderManageView() {
+            const ev = currentEvent();
+            document.getElementById('manageKategori').textContent = ev.kategori;
+            document.getElementById('manageNama').textContent = ev.nama;
+            document.getElementById('manageTanggal').textContent = ev.tanggal;
+
+            if (ev.gambar) {
+                document.getElementById('eventImagePreview').src = ev.gambar;
+                document.getElementById('eventImagePreview').classList.remove('hidden');
+                document.getElementById('eventImagePlaceholder').classList.add('hidden');
+            } else {
+                document.getElementById('eventImagePreview').classList.add('hidden');
+                document.getElementById('eventImagePlaceholder').classList.remove('hidden');
+            }
+
+            renderStatus();
+            renderTicketList();
+            renderLayoutList();
+        }
+
+        function previewEventImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            currentEvent().gambar = url;
+            document.getElementById('eventImagePreview').src = url;
+            document.getElementById('eventImagePreview').classList.remove('hidden');
+            document.getElementById('eventImagePlaceholder').classList.add('hidden');
+        }
+
+        // ---- Status Penjualan (terpisah dari izin edit) ----
+        function toggleEventStatus() {
+            const ev = currentEvent();
+            ev.status = ev.status === 'coming_soon' ? 'aktif' : 'coming_soon';
+            renderStatus();
+        }
+        function renderStatus() {
+            const ev = currentEvent();
+            const label = document.getElementById('statusLabel');
+            const hint = document.getElementById('statusHint');
+            const btn = document.getElementById('statusToggleBtn');
+            const iconWrap = document.getElementById('statusIcon');
+            const iconGlyph = document.getElementById('statusIconGlyph');
+
+            if (ev.status === 'coming_soon') {
+                label.textContent = 'Coming Soon'; label.className = 'text-purple-400';
+                hint.textContent = 'Publik belum bisa membeli tiket. Siapkan jenis tiket & denah dulu, aktifkan saat sudah siap.';
+                iconWrap.className = 'w-11 h-11 rounded-xl flex items-center justify-center bg-purple-500/10 shrink-0';
+                iconGlyph.className = 'text-lg text-purple-400 bi bi-hourglass-split';
+                btn.innerHTML = '<i class="bi bi-play-circle-fill"></i> Aktifkan Penjualan';
+                btn.className = 'shrink-0 bg-[#f43f5e] hover:bg-rose-600 transition text-xs font-bold px-5 py-3 rounded-xl flex items-center gap-2';
+            } else {
+                label.textContent = 'Bisa Dibeli'; label.className = 'text-green-400';
+                hint.textContent = 'Tiket sudah tayang dan bisa dibeli publik. Perubahan tiket/denah tetap langsung tersimpan.';
+                iconWrap.className = 'w-11 h-11 rounded-xl flex items-center justify-center bg-green-500/10 shrink-0';
+                iconGlyph.className = 'text-lg text-green-400 bi bi-check-circle-fill';
+                btn.innerHTML = '<i class="bi bi-pause-circle-fill"></i> Hentikan Sementara';
+                btn.className = 'shrink-0 bg-gray-800 hover:bg-gray-700 transition text-xs font-bold px-5 py-3 rounded-xl flex items-center gap-2';
+            }
+        }
+
+        // ---- Manajemen Tiket (scoped ke currentEvent) ----
+        const colorOptions = ['#f43f5e', '#3b82f6', '#f59e0b', '#22c55e', '#a855f7'];
+        let selectedColor = colorOptions[0];
+        let editingTicketId = null;
+        let tempTicketImg = null;
+
+        function formatRupiah(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+
+        function renderTicketList() {
+            const ev = currentEvent();
+            const list = document.getElementById('ticketList');
+            if (ev.tiketTypes.length === 0) {
+                list.innerHTML = `<p class="text-[11px] text-gray-600 md:col-span-2">Belum ada jenis tiket untuk event ini. Klik "Tambah Jenis Tiket" di atas.</p>`;
+                return;
+            }
+            list.innerHTML = ev.tiketTypes.map(t => `
+                <div class="bg-[#0F0F11] p-4 rounded-xl border border-gray-800 flex items-center gap-4">
+                    <div class="flex items-center justify-center w-12 h-12 overflow-hidden rounded-lg shrink-0" style="background:${t.color}22">
+                        ${t.img ? `<img src="${t.img}" class="object-cover w-full h-full">` : `<span class="w-3 h-3 rounded-full" style="background:${t.color}"></span>`}
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <p class="text-xs font-bold truncate">${t.nama}</p>
+                        <p class="text-[10px] text-gray-500">${formatRupiah(t.harga)} &middot; Terjual ${t.terjual}/${t.kuota}</p>
+                        <div class="w-full bg-gray-800 rounded-full h-1.5 mt-2">
+                            <div class="h-1.5 rounded-full" style="width:${Math.min(100, (t.terjual / t.kuota) * 100)}%; background:${t.color}"></div>
+                        </div>
+                    </div>
+                    <div class="flex gap-1 shrink-0">
+                        <button onclick="openTicketModal('${t.id}')" class="text-gray-400 hover:text-white p-1.5"><i class="bi bi-pencil"></i></button>
+                        <button onclick="deleteTicket('${t.id}')" class="text-gray-400 hover:text-red-500 p-1.5"><i class="bi bi-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ---- Denah upload per jenis tiket (scoped ke currentEvent) ----
+        function renderLayoutList() {
+            const ev = currentEvent();
+            const wrap = document.getElementById('layoutList');
+            if (ev.tiketTypes.length === 0) {
+                wrap.innerHTML = `<p class="text-[11px] text-gray-600 md:col-span-2">Tambahkan jenis tiket dulu supaya denah bisa diatur per jenisnya.</p>`;
+                return;
+            }
+            wrap.innerHTML = ev.tiketTypes.map(t => `
+                <div class="bg-[#0F0F11] p-4 rounded-xl border border-gray-800">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${t.color}"></span>
+                        <p class="text-xs font-bold">${t.nama}</p>
+                    </div>
+
+                    ${t.layout ? `
+                        <div class="relative mb-3 overflow-hidden bg-gray-900 rounded-lg cursor-pointer h-36" onclick="viewLayout('${t.id}')">
+                            ${t.layoutType === 'pdf'
+                                ? `<div class="flex flex-col items-center justify-center w-full h-full gap-1 text-gray-500"><i class="text-2xl bi bi-file-earmark-pdf"></i><span class="text-[10px]">Lihat file PDF</span></div>`
+                                : `<img src="${t.layout}" class="object-cover w-full h-full">`}
+                        </div>
+                    ` : `
+                        <div class="flex flex-col items-center justify-center gap-1 mb-3 text-gray-600 border border-gray-700 border-dashed rounded-lg h-36">
+                            <i class="text-xl bi bi-map"></i>
+                            <span class="text-[10px]">Belum ada denah diunggah</span>
+                        </div>
+                    `}
+
+                    <label class="flex items-center justify-center w-full gap-2 py-2.5 text-[11px] font-bold border border-gray-700 rounded-lg cursor-pointer hover:border-gray-500">
+                        <i class="bi bi-upload"></i> ${t.layout ? 'Ganti Denah' : 'Unggah Denah'}
+                        <input type="file" accept="image/*,application/pdf" class="hidden" onchange="uploadLayout(event, '${t.id}')">
+                    </label>
+                </div>
+            `).join('');
+        }
+
+        function uploadLayout(e, ticketId) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const t = currentEvent().tiketTypes.find(x => x.id === ticketId);
+            t.layout = URL.createObjectURL(file);
+            t.layoutType = file.type === 'application/pdf' ? 'pdf' : 'image';
+            renderLayoutList();
+        }
+
+        function viewLayout(ticketId) {
+            const t = currentEvent().tiketTypes.find(x => x.id === ticketId);
+            if (!t || !t.layout) return;
+            const modal = document.getElementById('viewLayoutModal');
+            const img = document.getElementById('viewLayoutImg');
+            const pdf = document.getElementById('viewLayoutPdf');
+            if (t.layoutType === 'pdf') {
+                pdf.src = t.layout; pdf.classList.remove('hidden');
+                img.classList.add('hidden'); img.src = '';
+            } else {
+                img.src = t.layout; img.classList.remove('hidden');
+                pdf.classList.add('hidden'); pdf.src = '';
+            }
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        }
+        function closeViewLayout() {
+            document.getElementById('viewLayoutModal').classList.add('hidden');
+            document.getElementById('viewLayoutModal').classList.remove('flex');
+            document.getElementById('viewLayoutPdf').src = '';
+        }
+
+        function renderColorPicker() {
+            const wrap = document.getElementById('colorPicker');
+            wrap.innerHTML = colorOptions.map(c => `
+                <button onclick="selectColor('${c}')" class="w-7 h-7 rounded-full border-2 ${selectedColor === c ? 'border-white' : 'border-transparent'}" style="background:${c}"></button>
+            `).join('');
+        }
+        function selectColor(c) { selectedColor = c; renderColorPicker(); }
+
+        function previewTicketImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            tempTicketImg = URL.createObjectURL(file);
+            document.getElementById('ticketImgPreview').src = tempTicketImg;
+            document.getElementById('ticketImgPreview').classList.remove('hidden');
+            document.getElementById('ticketImgPlaceholder').classList.add('hidden');
+        }
+
+        function openTicketModal(id) {
+            editingTicketId = id || null;
+            tempTicketImg = null;
+            const modal = document.getElementById('ticketModal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+
+            if (id) {
+                const t = currentEvent().tiketTypes.find(x => x.id === id);
+                document.getElementById('ticketModalTitle').textContent = 'Edit Jenis Tiket';
+                document.getElementById('ticketNama').value = t.nama;
+                document.getElementById('ticketHarga').value = t.harga;
+                document.getElementById('ticketKuota').value = t.kuota;
+                selectedColor = t.color;
+                if (t.img) {
+                    tempTicketImg = t.img;
+                    document.getElementById('ticketImgPreview').src = t.img;
+                    document.getElementById('ticketImgPreview').classList.remove('hidden');
+                    document.getElementById('ticketImgPlaceholder').classList.add('hidden');
+                } else {
+                    document.getElementById('ticketImgPreview').classList.add('hidden');
+                    document.getElementById('ticketImgPlaceholder').classList.remove('hidden');
+                }
+            } else {
+                document.getElementById('ticketModalTitle').textContent = 'Tambah Jenis Tiket';
+                document.getElementById('ticketNama').value = '';
+                document.getElementById('ticketHarga').value = '';
+                document.getElementById('ticketKuota').value = '';
+                selectedColor = colorOptions[currentEvent().tiketTypes.length % colorOptions.length];
+                document.getElementById('ticketImgPreview').classList.add('hidden');
+                document.getElementById('ticketImgPlaceholder').classList.remove('hidden');
+            }
+            renderColorPicker();
+        }
+        function closeTicketModal() {
+            document.getElementById('ticketModal').classList.add('hidden');
+            document.getElementById('ticketModal').classList.remove('flex');
+        }
+
+        function saveTicket() {
+            const nama = document.getElementById('ticketNama').value.trim();
+            const harga = parseInt(document.getElementById('ticketHarga').value) || 0;
+            const kuota = parseInt(document.getElementById('ticketKuota').value) || 0;
+            if (!nama || !harga || !kuota) { alert('Lengkapi semua data tiket terlebih dahulu.'); return; }
+
+            const ev = currentEvent();
+            if (editingTicketId) {
+                const t = ev.tiketTypes.find(x => x.id === editingTicketId);
+                t.nama = nama; t.harga = harga; t.kuota = kuota; t.color = selectedColor;
+                if (tempTicketImg) t.img = tempTicketImg;
+            } else {
+                const id = 't' + Date.now();
+                ev.tiketTypes.push({ id, nama, harga, kuota, terjual: 0, color: selectedColor, img: tempTicketImg, layout: null, layoutType: null });
+            }
+            renderTicketList();
+            renderLayoutList();
+            closeTicketModal();
+        }
+
+        function deleteTicket(id) {
+            if (!confirm('Hapus jenis tiket ini? Denah yang terkait juga akan dihapus.')) return;
+            const ev = currentEvent();
+            ev.tiketTypes = ev.tiketTypes.filter(t => t.id !== id);
+            renderTicketList();
+            renderLayoutList();
+        }
+
+        // ---- Modal Scan QR (kamera asli) ----
+        let scanStream = null;
+        let scanLoopId = null;
+
+        function openScanModal() {
+            document.getElementById('scanModal').classList.remove('hidden');
+            document.getElementById('scanModal').classList.add('flex');
+        }
+        function closeScanModal() {
+            stopCamera();
+            document.getElementById('scanModal').classList.add('hidden');
+            document.getElementById('scanModal').classList.remove('flex');
+            document.getElementById('scanResult').classList.add('hidden');
+        }
+
+        async function startCamera() {
+            const video = document.getElementById('scanVideo');
+            const placeholder = document.getElementById('scanPlaceholder');
+            const btn = document.getElementById('scanBtn');
+            try {
+                scanStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
+                });
+                video.srcObject = scanStream;
+                await video.play();
+                video.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                btn.innerHTML = '<i class="mr-1 bi bi-stop-circle-fill"></i> Tutup Kamera';
+                btn.onclick = stopCamera;
+                scanLoop();
+            } catch (err) {
+                placeholder.innerHTML = `
+                    <i class="text-3xl text-red-500 bi bi-exclamation-triangle"></i>
+                    <p class="text-[10px] text-gray-500 px-6 text-center mt-2">Tidak bisa mengakses kamera (${err.name}). Pastikan situs diakses lewat HTTPS dan izin kamera sudah diberikan.</p>
+                `;
+            }
+        }
+
+        function stopCamera() {
+            if (scanLoopId) cancelAnimationFrame(scanLoopId);
+            if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+            const video = document.getElementById('scanVideo');
+            video.classList.add('hidden');
+            document.getElementById('scanPlaceholder').classList.remove('hidden');
+            const btn = document.getElementById('scanBtn');
+            btn.innerHTML = '<i class="mr-1 bi bi-camera-fill"></i> Buka Kamera';
+            btn.onclick = startCamera;
+        }
+
+        function scanLoop() {
+            const video = document.getElementById('scanVideo');
+            const canvas = document.getElementById('scanCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function tick() {
+                if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const code = jsQR(imageData.data, imageData.width, imageData.height);
+                    if (code) {
+                        handleScanResult(code.data);
+                        return;
+                    }
+                }
+                scanLoopId = requestAnimationFrame(tick);
+            }
+            scanLoopId = requestAnimationFrame(tick);
+        }
+
+        function handleScanResult(data) {
+            const el = document.getElementById('scanResult');
+            el.classList.remove('hidden');
+            el.className = 'mb-4 p-3 rounded-xl text-xs bg-green-500/10 text-green-400 border border-green-500/30';
+            el.innerHTML = `<i class="mr-1 bi bi-check-circle-fill"></i> QR terbaca: <span class="font-mono">${data}</span>`;
+            stopCamera();
+        }
+
+        renderEventGrid();
+    </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Event - KanvasSuara</title>
+    <link href="../../dist/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0F0F11] text-white font-sans antialiased min-h-screen flex">
+
+    <aside class="hidden lg:flex flex-col w-64 bg-[#16161a] border-r border-gray-900 min-h-screen fixed left-0 top-0 z-40">
+        <div class="flex items-center h-20 gap-3 px-6 border-b border-gray-900">
+            <img src="../../assets/img/logo.png" alt="Logo KanvasSuara" class="object-contain w-7 h-7">
+            <span class="text-xs font-bold tracking-widest text-white">KANVAS<span class="text-brand-primary">SUARA</span></span>
+        </div>
+
+        <div class="flex items-center gap-3 p-4 border-b border-gray-900">
+            <div class="flex items-center justify-center text-xs font-bold border rounded-full w-9 h-9 bg-brand-primary/10 border-brand-primary text-brand-primary">
+                AD
+            </div>
+            <div>
+                <h4 class="text-xs font-bold">Super Admin</h4>
+                <p class="text-[9px] text-brand-muted">Akses Kontrol Penuh</p>
+            </div>
+        </div>
+
+        <nav class="flex-grow p-4 space-y-2">
+            <a href="./dashboard.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>📊</span> Dashboard
+            </a>
+            <a href="./konser.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold transition bg-brand-primary/10 text-brand-primary rounded-xl">
+                <span>🎭</span> Kelola Event
+            </a>
+            <a href="./landing-page.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>🖥️</span> Edit Landing Page
+            </a>
+            <a href="./users.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>👥</span> Tambah Panitia
+            </a>
+            <a href="./log.html" class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-400 transition hover:bg-gray-900/50 hover:text-white rounded-xl">
+                <span>📑</span> Log Aktivitas
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-gray-900">
+            <a href="/pages/login.html" class="flex items-center justify-center gap-2 bg-red-950/20 border border-red-900/30 hover:bg-red-900/30 text-red-400 py-2.5 rounded-xl text-xs font-bold transition w-full">
+                <span>🚪</span> Log Out
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex flex-col flex-grow min-h-screen lg:pl-64">
+        
+        <header class="h-20 border-b border-gray-900 bg-[#0F0F11]/90 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3 lg:hidden">
+                <img src="../../assets/img/logo.png" alt="Logo" class="w-6 h-6">
+                <span class="text-xs font-bold tracking-widest">KANVAS<span class="text-brand-primary">SUARA</span></span>
+            </div>
+            <div class="hidden lg:block">
+                <h2 class="text-sm font-bold text-gray-400">Pusat Kendali Utama <span class="text-white">Administrator</span> 🔑</h2>
+            </div>
+
+            <div class="flex items-center gap-2 lg:hidden text-[9px] font-semibold">
+                <a href="./dashboard.html" class="px-2 py-1 text-gray-400">Dash</a>
+                <a href="./konser.html" class="px-2 py-1 rounded text-brand-primary bg-brand-primary/10">Event</a>
+                <a href="./users.html" class="px-2 py-1 text-gray-400">Panitia</a>
+            </div>
+        </header>
+
+        <main class="flex-grow p-4 space-y-6 sm:p-6 lg:p-8">
+            
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight sm:text-xl">Kelola Event / Pertunjukan</h1>
+                    <p class="mt-1 text-xs text-brand-muted">Buat draf pertunjukan baru yang nantinya akan disempurnakan oleh Panitia.</p>
+                </div>
+                <button onclick="toggleModal(true)" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-extrabold text-white transition shadow-lg bg-brand-primary hover:bg-opacity-95 rounded-xl shadow-brand-primary/10">
+                    <span>➕</span> Buat Event Baru
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="relative overflow-hidden border rounded-xl aspect-video bg-gray-950 border-gray-850">
+                            <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?q=80&w=600&auto=format&fit=crop" class="object-cover w-full h-full">
+                            <div class="absolute top-3 right-3 bg-purple-950/80 border border-purple-500/30 text-purple-400 text-[9px] px-2.5 py-1 rounded-lg font-bold uppercase tracking-wider">
+                                Coming Soon
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="bg-purple-500/10 border border-purple-500/25 text-purple-400 text-[9px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">Musik</span>
+                        </div>
+                        <h4 class="text-base font-bold tracking-tight text-white">Simfoni Distorsi Kontemporer</h4>
+                        <p class="text-xs text-brand-muted line-clamp-2">Kolaborasi epik pertunjukan musik distorsi modern berpadu aransemen orkestra megah.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-900">
+                        <span class="text-[10px] text-gray-500 font-medium">📅 15 Agt 2026</span>
+                        <div class="flex gap-2">
+                            <button class="bg-gray-900 hover:bg-gray-850 border border-gray-800 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg transition">Edit</button>
+                            <button class="bg-red-950/20 hover:bg-red-900/30 border border-red-900/30 text-red-400 text-[10px] font-bold px-3 py-1.5 rounded-lg transition">Hapus</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="relative overflow-hidden border rounded-xl aspect-video bg-gray-950 border-gray-850">
+                            <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=600&auto=format&fit=crop" class="object-cover w-full h-full">
+                            <div class="absolute top-3 right-3 bg-purple-950/80 border border-purple-500/30 text-purple-400 text-[9px] px-2.5 py-1 rounded-lg font-bold uppercase tracking-wider">
+                                Coming Soon
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="bg-purple-500/10 border border-purple-500/25 text-purple-400 text-[9px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">Teater</span>
+                        </div>
+                        <h4 class="text-base font-bold tracking-tight text-white">Monolog Kala: Di Balik Topeng Badut</h4>
+                        <p class="text-xs text-brand-muted line-clamp-2">Pementasan teater tunggal colosal mengenai refleksi psikologis manusia modern.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-900">
+                        <span class="text-[10px] text-gray-500 font-medium">📅 22 Sep 2026</span>
+                        <div class="flex gap-2">
+                            <button class="bg-gray-900 hover:bg-gray-850 border border-gray-800 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg transition">Edit</button>
+                            <button class="bg-red-950/20 hover:bg-red-900/30 border border-red-900/30 text-red-400 text-[10px] font-bold px-3 py-1.5 rounded-lg transition">Hapus</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="border-t border-gray-900 bg-[#0F0F11] py-6 text-center text-[10px] text-brand-muted mt-auto">
+            <p>&copy; 2026 KANVASSUARA Admin. Hak Cipta Dilindungi.</p>
+        </footer>
+
+    </div>
+
+    <div id="eventModal" class="fixed inset-0 z-50 flex items-center justify-center hidden p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-[#16161a] border border-gray-900 rounded-3xl w-full max-w-lg p-6 md:p-8 space-y-6">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold tracking-wider uppercase">Tambah Event Baru (Draft)</h3>
+                <button onclick="toggleModal(false)" class="text-lg text-gray-400 hover:text-white">&times;</button>
+            </div>
+
+            <form class="space-y-4">
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Nama Event / Pertunjukan</label>
+                    <input type="text" placeholder="Contoh: Pentas Teater Ronggeng" class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Kategori</label>
+                        <select class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary">
+                            <option value="teater">Teater / Drama</option>
+                            <option value="musik">Musik / Konser</option>
+                            <option value="rupa">Seni Rupa / Pameran</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Tanggal Acara</label>
+                        <input type="date" class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">URL Banner / Gambar Poster</label>
+                    <input type="text" placeholder="https://images.unsplash.com/..." class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Deskripsi Pertunjukan</label>
+                    <textarea rows="3" placeholder="Tulis deskripsi sinopsis atau detail acara secara singkat..." class="w-full bg-[#0F0F11] border border-gray-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-primary resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4">
+                    <button type="button" onclick="toggleModal(false)" class="bg-[#0F0F11] hover:bg-gray-900 border border-gray-800 text-white text-xs font-bold px-5 py-3 rounded-xl transition">
+                        Batal
+                    </button>
+                    <button type="button" class="px-5 py-3 text-xs font-extrabold text-white transition bg-brand-primary hover:bg-opacity-95 rounded-xl">
+                        Simpan Draft (Coming Soon)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal(show) {
+            const modal = document.getElementById('eventModal');
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - KanvasSuara</title>
+    <link href="../../dist/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0F0F11] text-white font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- NAVBAR -->
+    <nav class="border-b border-gray-900 bg-[#0F0F11]/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center justify-between h-20 px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3">
+              <a href="/" class="flex items-center gap-3 group">
+                        <img src="/assets/img/logo.png" alt="Logo KanvasSuara"
+                            class="object-contain w-8 h-8 transition duration-300 group-hover:scale-105">
+
+                        <span
+                            class="text-sm font-bold tracking-widest text-white transition sm:text-lg group-hover:text-gray-200">KANVAS<span
+                                class="text-brand-primary">SUARA</span></span>
+                    </a>
+            </div>
+            <!-- Optimasi gap & ukuran font agar muat di semua layar ponsel -->
+            <div class="flex items-center gap-3 sm:gap-6 text-[10px] sm:text-xs font-semibold text-gray-400">
+                <a href="./dashboard.html" class="text-white">Dashboard</a>
+                <a href="./tiket.html" class="transition hover:text-white whitespace-nowrap">Tiket & Riwayat</a>
+                <a href="../konser.html" class="transition hover:text-white whitespace-nowrap">Jelajah Konser</a>
+               <a href="./profile.html" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-primary/20 border border-brand-primary flex items-center justify-center text-brand-primary text-[9px] sm:text-[10px] font-bold flex-shrink-0">FR</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow w-full px-4 py-8 mx-auto space-y-10 sm:py-10 max-w-7xl sm:px-6 lg:px-8">
+        
+        <!-- WELCOME HEADER -->
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div>
+                <h1 class="text-lg font-extrabold tracking-tight sm:text-xl">Selamat Datang, Fajar!</h1>
+                <p class="mt-1 text-xs leading-relaxed text-brand-muted">Pantau tiket aktif Anda dan temukan keseruan panggung musik berikutnya di sini.</p>
+            </div>
+            <!-- Tombol menjadi full-width di mobile untuk ergonomi tap yang lebih baik -->
+            <a href="../konser.html" class="inline-block w-full px-6 py-3 text-xs font-bold tracking-wider text-center text-white uppercase transition shadow-lg md:w-auto bg-brand-primary hover:bg-opacity-95 rounded-xl shadow-brand-primary/10">
+                Jelajahi Semua Konser →
+            </a>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 md:grid-cols-3">
+            <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 flex items-center gap-4">
+                <div class="flex items-center justify-center flex-shrink-0 w-10 h-10 border bg-brand-primary/10 border-brand-primary/20 rounded-xl text-brand-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-3-12v.75m0 3v.75m0 3v.75m0 3V18M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75H3.75a.75.75 0 0 1-.75-.75V6.75Z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] text-brand-muted uppercase tracking-wider font-semibold">Tiket Aktif</p>
+                    <p class="text-lg font-black mt-0.5">1 <span class="text-xs font-normal text-gray-500">Tiket</span></p>
+                </div>
+            </div>
+            <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 flex items-center gap-4">
+                <div class="flex items-center justify-center flex-shrink-0 w-10 h-10 text-green-500 border bg-green-500/10 border-green-500/20 rounded-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] text-brand-muted uppercase tracking-wider font-semibold">Transaksi Sukses</p>
+                    <p class="text-lg font-black mt-0.5">1 <span class="text-xs font-normal text-gray-500">Invoice</span></p>
+                </div>
+            </div>
+            <!-- Col-span-full membuat kartu ketiga sejajar penuh di layar HP medium jika stat-card ganjil -->
+            <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 flex items-center gap-4 sm:col-span-2 md:col-span-1">
+                <div class="flex items-center justify-center flex-shrink-0 w-10 h-10 text-yellow-500 border bg-yellow-500/10 border-yellow-500/20 rounded-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] text-brand-muted uppercase tracking-wider font-semibold">Menunggu Pembayaran</p>
+                    <p class="text-lg font-black mt-0.5">0 <span class="text-xs font-normal text-gray-500">Transaksi</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TICKETS & NOTIFICATIONS -->
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            
+            <!-- SEKSI TIKET TERBARU -->
+            <div class="space-y-4 lg:col-span-2">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold tracking-wider text-white uppercase sm:text-sm">Tiket Yang Baru Dibeli</h2>
+                    <a href="./tiket.html" class="text-xs text-brand-primary hover:underline">Lihat Semua Tiket</a>
+                </div>
+                
+                <!-- Mengubah items-center ke items-start pada layout mobile agar rapi secara vertikal -->
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 gap-4">
+                    <div class="space-y-1.5 w-full sm:w-auto">
+                        <span class="inline-block bg-brand-primary/10 text-brand-primary border border-brand-primary/25 text-[8px] px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">Festival - GA</span>
+                        <h3 class="text-sm font-bold tracking-tight sm:text-base">KanvasSuara Festival 2026</h3>
+                        <p class="text-xs text-brand-muted">18 Oktober 2026 • Stadion Utama, JKT</p>
+                    </div>
+                    
+                    <div class="w-full pt-2 sm:w-auto sm:pt-0">
+                        <a href="../eticket.html" class="inline-block w-full sm:w-auto bg-[#0F0F11] border border-gray-850 hover:border-brand-primary/40 text-white font-semibold py-2.5 px-6 rounded-xl text-xs text-center transition">
+                            Lihat QR Code →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEKSI NOTIFIKASI -->
+            <div class="space-y-4">
+                <h2 class="text-xs font-bold tracking-wider text-white uppercase sm:text-sm">Notifikasi Terbaru</h2>
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl p-5 space-y-4">
+                    <div class="space-y-1 text-xs">
+                        <p class="font-bold text-white">Pembayaran Berhasil!</p>
+                        <p class="text-brand-muted text-[11px] leading-relaxed">Invoice TX-20260716-00891 telah lunas ditransfer melalui QRIS.</p>
+                        <p class="text-[9px] text-gray-600 font-medium">1 Menit yang lalu</p>
+                    </div>
+                    <div class="pt-3 space-y-1 text-xs border-t border-gray-900">
+                        <p class="font-bold text-gray-400">Tiket Anda Siap</p>
+                        <p class="text-brand-muted text-[11px] leading-relaxed">E-Ticket resmi berkode KS-77A9-90X2 selesai diterbitkan.</p>
+                        <p class="text-[9px] text-gray-600 font-medium">50 Detik yang lalu</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RECOMMENDATIONS -->
+        <div class="pt-4 space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-extrabold tracking-tight sm:text-lg">Rekomendasi Konser Untuk Anda</h2>
+                    <p class="text-xs text-brand-muted mt-0.5">Jangan sampai kehabisan slot panggung terpanas bulan ini.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                
+                <!-- KARTU KONSER 1 -->
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl overflow-hidden group shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden h-44">
+                            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1074&auto=format&fit=crop" alt="Rhythm & Resonance Tour" class="object-cover w-full h-full transition duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#16161a] to-transparent z-10"></div>
+                            <div class="absolute top-3 left-3 bg-brand-primary text-white text-[9px] font-bold px-2.5 py-1 rounded uppercase tracking-wider z-20 shadow">Hot Event</div>
+                        </div>
+                        <div class="relative z-20 p-5 space-y-2">
+                            <h3 class="text-sm font-bold truncate transition group-hover:text-brand-primary">Rhythm & Resonance Tour</h3>
+                            <p class="text-xs text-brand-muted">05 September 2026 • Ballroom Hall, BDG</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <div class="flex items-center justify-between pt-3 border-t border-gray-900">
+                            <span class="text-xs font-extrabold text-brand-primary">IDR 180.000</span>
+                            <a href="../detail-konser.html" class="text-[11px] font-bold text-white hover:text-brand-primary transition">Detail →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KARTU KONSER 2 -->
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl overflow-hidden group shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden h-44">
+                            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1170&auto=format&fit=crop" alt="Echoes of Indie Fest" class="object-cover w-full h-full transition duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#16161a] to-transparent z-10"></div>
+                        </div>
+                        <div class="relative z-20 p-5 space-y-2">
+                            <h3 class="text-sm font-bold truncate transition group-hover:text-brand-primary">Echoes of Indie Fest</h3>
+                            <p class="text-xs text-brand-muted">12 Oktober 2026 • Outdoor Area, YOG</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <div class="flex items-center justify-between pt-3 border-t border-gray-900">
+                            <span class="text-xs font-extrabold text-brand-primary">IDR 150.000</span>
+                            <a href="../detail-konser.html" class="text-[11px] font-bold text-white hover:text-brand-primary transition">Detail →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KARTU KONSER 3 -->
+                <div class="bg-[#16161a] border border-gray-900 rounded-2xl overflow-hidden group shadow-lg flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="relative overflow-hidden h-44">
+                            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1170&auto=format&fit=crop" alt="Sonic Neon Cyberwave" class="object-cover w-full h-full transition duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#16161a] to-transparent z-10"></div>
+                        </div>
+                        <div class="relative z-20 p-5 space-y-2">
+                            <h3 class="text-sm font-bold truncate transition group-hover:text-brand-primary">Sonic Neon Cyberwave</h3>
+                            <p class="text-xs text-brand-muted">30 November 2026 • DBL Arena, SUB</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <div class="flex items-center justify-between pt-3 border-t border-gray-900">
+                            <span class="text-xs font-extrabold text-brand-primary">IDR 250.000</span>
+                            <a href="../detail-konser.html" class="text-[11px] font-bold text-white hover:text-brand-primary transition">Detail →</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-900 bg-[#0F0F11] py-8 text-center text-[10px] sm:text-xs text-brand-muted">
+        <p>&copy; 2026 KANVASSUARA Platform. Hak Cipta Dilindungi.</p>
+    </footer>
+
+</body>
+</html>
